@@ -1,0 +1,109 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling with Background Image */
+body {
+    font-family: 'Arial', sans-serif;
+    background: url('https://st2.depositphotos.com/33365862/43957/i/450/depositphotos_439570524-stock-photo-many-different-pills-alarm-clock.jpg') no-repeat center center/cover;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    background-size: cover;
+}
+
+/* Header Section */
+.hero-section {
+    background-color: rgba(0, 0, 0, 0.6); /* Slight overlay for readability */
+    color: #fff;
+    text-align: center;
+    padding: 50px 0;
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.hero-section p {
+    font-size: 1.2rem;
+}
+
+/* Medicine Schedule Section */
+.schedule-section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.schedule-section h2 {
+    font-size: 2.5rem;
+    color: #ff7e5f;
+    margin-bottom: 30px;
+}
+
+/* Form Styling */
+#reminder-form input {
+    width: 60%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 1rem;
+    outline: none;
+}
+
+#reminder-form button {
+    background-color: #ff6b6b;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#reminder-form button:hover {
+    background-color: #ff3b3b;
+}
+
+/* Reminder List Section */
+.reminder-list {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.reminder-list h2 {
+    font-size: 2.5rem;
+    color: #ff7e5f;
+    margin-bottom: 30px;
+}
+
+#reminder-list {
+    list-style: none;
+}
+
+#reminder-list li {
+    background: #fff;
+    padding: 20px;
+    margin: 10px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    font-size: 1.2rem;
+}
+
+/* Footer Section */
+footer {
+    background: #222;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+footer p {
+    font-size: 1rem;
+}

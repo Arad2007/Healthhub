@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Lab Report System</title>
+    <link rel="stylesheet" href="report.css">
+</head>
+<body>
+    <header>
+        <h1>Hospital Lab Report System</h1>
+        <p>Search and manage your lab reports easily.</p>
+    </header>
+
+    <div class="reports-section">
+        <h2>Find a Report</h2>
+        <!-- Search Bar -->
+        <input type="text" id="search-bar" placeholder="Search by patient name, ID, or test..." oninput="searchReports()">
+
+        <!-- Reports List -->
+        <div id="reports-list" class="reports-list">
+            <!-- Reports will be dynamically displayed here -->
+        </div>
+
+        <div class="new-report">
+            <h2>Add New Report</h2>
+            <form id="new-report-form">
+                <input type="text" id="patientName" placeholder="Patient Name" required>
+                <input type="text" id="patientId" placeholder="Patient ID" required>
+                <input type="text" id="testName" placeholder="Test Name" required>
+                <textarea id="result" placeholder="Test Result" required></textarea>
+                <button type="submit">Submit Report</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Hospital Lab Report System | All Rights Reserved</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

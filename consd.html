@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Doctor Consultation</title>
+    <link rel="stylesheet" href="cons.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1>Online Doctor Consultation</h1>
+            <p>Get professional medical advice from the comfort of your home, anytime, anywhere.</p>
+            <a href="#book-appointment" class="cta-button">Book an Appointment</a>
+        </div>
+    </header>
+
+    <!-- Available Doctors Section -->
+    <section id="doctors" class="doctors-section">
+        <h2>Meet Our Doctors</h2>
+        <div class="doctor-list">
+            <div class="doctor">
+                <img src="https://i.pinimg.com/736x/b9/97/a5/b997a530822d0f2c03259070d4590d45.jpg" alt="Doctor 1">
+                <h3>Dr. John Doe</h3>
+                <p>General Physician</p>
+                <a href="#book-appointment" class="cta-button">Consult Now</a>
+            </div>
+            <div class="doctor">
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/026/375/249/small_2x/ai-generative-portrait-of-confident-male-doctor-in-white-coat-and-stethoscope-standing-with-arms-crossed-and-looking-at-camera-photo.jpg" alt="Doctor 2">
+                <h3>Dr. Jane Smith</h3>
+                <p>Pediatrician</p>
+                <a href="#book-appointment" class="cta-button">Consult Now</a>
+            </div>
+            <div class="doctor">
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/028/287/555/small_2x/an-indian-young-female-doctor-isolated-on-green-ai-generated-photo.jpg" alt="Doctor 3">
+                <h3>Dr. Emily Brown</h3>
+                <p>Dermatologist</p>
+                <a href="#book-appointment" class="cta-button">Consult Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Booking Section -->
+    <section id="book-appointment" class="appointment-section">
+        <h2>Book Your Appointment</h2>
+        <form action="submit_appointment.php" method="POST">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="doctor">Select Doctor:</label>
+            <select id="doctor" name="doctor" required>
+                <option value="Dr. John Doe">Dr. John Doe</option>
+                <option value="Dr. Jane Smith">Dr. Jane Smith</option>
+                <option value="Dr. Emily Brown">Dr. Emily Brown</option>
+            </select>
+
+            <label for="time">Preferred Time:</label>
+            <input type="datetime-local" id="time" name="time" required>
+            
+            <button type="submit" class="cta-button">Book Appointment</button>
+        </form>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <p>&copy; 2025 HealthHub. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

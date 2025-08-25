@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Reminder</title>
+    <link rel="stylesheet" href="rem.css">
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1>Medicine Reminder Service</h1>
+            <p>Never miss a dose! Set up your medicine schedule and receive timely reminders.</p>
+        </div>
+    </header>
+
+    <!-- Medicine Schedule Section -->
+    <div class="schedule-section">
+        <h2>Set Your Medicine Schedule</h2>
+        <form id="reminder-form">
+            <input type="text" id="medicine-name" placeholder="Medicine Name" required>
+            <input type="number" id="dosage" placeholder="Dosage" required>
+            <input type="time" id="reminder-time" required>
+            <button type="submit">Set Reminder</button>
+        </form>
+    </div>
+
+    <!-- Reminder List -->
+    <div class="reminder-list">
+        <h2>Your Medicine Reminders</h2>
+        <ul id="reminder-list">
+            <!-- List of scheduled reminders will be displayed here -->
+        </ul>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Medicine Reminder Service | All Rights Reserved</p>
+    </footer>
+
+    <script src="ap.js"></script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+/* Login Page Specific Styles - Integrated with main style.css system */
+
+/* Login Container */
+.login-container {
+    background: white;
+    padding: var(--spacing-2xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.login-header {
+    margin-bottom: var(--spacing-xl);
+}
+
+.login-header h2 {
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.login-header p {
+    color: var(--text-light);
+    font-size: 1.8rem;
+}
+
+/* Role Selection */
+.role-selection {
+    background: var(--background-alt);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.role-tabs {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.role-tab {
+    flex: 1;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-size: 1.4rem;
+}
+
+.role-tab.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.role-tab:hover:not(.active) {
+    background: rgba(46, 200, 166, 0.1);
+}
+
+/* Input Groups */
+.input-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 500;
+    color: var(--text-dark);
+    font-size: 1.4rem;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: var(--spacing-md);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 1.6rem;
+}
+
+.input-with-icon input {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    padding-left: var(--spacing-2xl);
+    padding-right: var(--spacing-2xl);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 1.6rem;
+    transition: border-color 0.3s ease;
+}
+
+.input-with-icon input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.password-toggle {
+    position: absolute;
+    right: var(--spacing-md);
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 1.6rem;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.password-toggle:hover {
+    color: var(--primary-color);
+}
+
+/* Form Options */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: var(--text-light);
+}
+
+.checkmark {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    display: inline-block;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+input[type="checkbox"] {
+    display: none;
+}
+
+input[type="checkbox"]:checked + .checkmark {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+input[type="checkbox"]:checked + .checkmark::after {
+    content: '✓';
+    position: absolute;
+    color: white;
+    font-size: 12px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.forgot-password {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* Social Login */
+.social-login {
+    margin-bottom: var(--spacing-lg);
+}
+
+.divider {
+    position: relative;
+    text-align: center;
+    color: var(--text-light);
+    margin: var(--spacing-lg) 0;
+    font-size: 1.4rem;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 45%;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.divider::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 45%;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.social-buttons {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+}
+
+.social-btn {
+    flex: 1;
+    padding: var(--spacing-sm);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: white;
+    color: var(--text-dark);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    font-size: 1.4rem;
+}
+
+.social-btn:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.social-btn.google:hover {
+    border-color: #DB4437;
+    color: #DB4437;
+}
+
+.social-btn.microsoft:hover {
+    border-color: #0078D4;
+    color: #0078D4;
+}
+
+/* Sign Up Link */
+.signup-link {
+    margin-bottom: var(--spacing-xl);
+}
+
+.signup-link p {
+    color: var(--text-light);
+    font-size: 1.4rem;
+}
+
+.link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+/* Emergency Contact */
+.emergency-contact {
+    background: rgba(245, 101, 101, 0.1);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    border-left: 4px solid var(--error);
+    margin-top: var(--spacing-xl);
+}
+
+.emergency-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+}
+
+.emergency-info i {
+    font-size: 2.4rem;
+    color: var(--error);
+    background: rgba(245, 101, 101, 0.1);
+    padding: var(--spacing-sm);
+    border-radius: 50%;
+}
+
+.emergency-info span {
+    display: block;
+    font-size: 1.4rem;
+    color: var(--text-light);
+}
+
+.emergency-info strong {
+    font-size: 1.8rem;
+    color: var(--text-dark);
+}
+
+.emergency-note {
+    padding: var(--spacing-sm);
+    background: rgba(245, 101, 101, 0.1);
+    border-radius: var(--radius-md);
+    font-size: 1.4rem;
+    color: var(--error);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.emergency-note i {
+    font-size: 1.6rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .login-container {
+        padding: var(--spacing-lg);
+        margin: var(--spacing-md);
+    }
+
+    .role-tabs {
+        flex-direction: column;
+    }
+
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+
+    .social-buttons {
+        flex-direction: column;
+    }
+
+    .emergency-info {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--spacing-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .login-header h2 {
+        font-size: 3.2rem;
+    }
+
+    .login-header p {
+        font-size: 1.6rem;
+    }
+
+    .input-with-icon input {
+        font-size: 1.6rem;
+    }
+
+    .social-btn {
+        font-size: 1.4rem;
+    }
+}
+
+/* Loading States */
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Error States */
+.input-with-icon input:invalid {
+    border-color: var(--error);
+}
+
+.input-with-icon input:invalid:focus {
+    border-color: var(--error);
+}
+
+/* Success States */
+.input-with-icon input:valid {
+    border-color: var(--success);
+}
+
+.input-with-icon input:valid:focus {
+    border-color: var(--success);
+}
+
+/* Accessibility Improvements */
+.input-with-icon input:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.role-tab:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.social-btn:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .input-with-icon input {
+        border-width: 3px;
+    }
+    
+    .role-tab {
+        border: 2px solid transparent;
+    }
+    
+    .role-tab.active {
+        border-color: var(--primary-color);
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .role-tab,
+    .social-btn,
+    .btn {
+        transition: none;
+    }
+    
+    .fa-spinner {
+        animation: none;
+    }
+}

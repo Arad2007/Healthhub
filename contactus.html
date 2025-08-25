@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact HealthHub Medical - Get in touch with our healthcare professionals for appointments, inquiries, or emergency services.">
+    <meta name="keywords" content="contact hospital, medical contact, healthcare support, emergency contact, appointment booking">
+    <meta name="author" content="HealthHub Medical">
+    
+    <title>Contact Us - HealthHub Medical | Get in Touch</title>
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/c1df782baf.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="image/logo.png">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="image/logo.png" alt="HealthHub Medical Logo">
+                    <span>HealthHub</span>
+                </div>
+
+                <nav class="navbar">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="service.html" class="nav-link">Services</a>
+                    <a href="doctor.html" class="nav-link">Doctors</a>
+                    <a href="contactus.html" class="nav-link active">Contact</a>
+                </nav>
+
+                <div class="header-actions">
+                    <a href="login.html" class="btn btn-outline">Patient Login</a>
+                    <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+                </div>
+
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Contact HealthHub Medical</h1>
+                    <p class="hero-subtitle">We're here to help you with all your healthcare needs. Get in touch with our team today.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="contact-info-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Emergency Contact</h3>
+                    <p>Available 24/7 for urgent medical needs</p>
+                    <a href="tel:+916200721151" class="contact-link">+91 6200721151</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email Us</h3>
+                    <p>Send us your queries and concerns</p>
+                    <a href="mailto:info@healthhub.com" class="contact-link">info@healthhub.com</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Visit Us</h3>
+                    <p>Come see us at our medical facility</p>
+                    <span class="contact-link">HealthHub Medical, Vadodara, 391760</span>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Working Hours</h3>
+                    <p>Emergency: 24/7</p>
+                    <p>OPD: 8:00 AM - 8:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-form-section">
+        <div class="container">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Send us a Message</h2>
+                    <p>Fill out the form below and we'll get back to you as soon as possible</p>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required placeholder="Enter your first name">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required placeholder="Enter your last name">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="appointment">Appointment Booking</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="emergency">Emergency Services</option>
+                            <option value="billing">Billing Inquiry</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message *</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Type your message here..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">Send Message</button>
+                </form>
+            </div>
+
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Our Location</h3>
+                    <p>HealthHub Medical, Vadodara, Gujarat 391760</p>
+                    <a href="https://maps.google.com" target="_blank" class="btn btn-outline">Get Directions</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Banner -->
+    <section class="emergency-banner">
+        <div class="container">
+            <div class="emergency-content">
+                <div class="emergency-info">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <h3>Medical Emergency?</h3>
+                        <p>Call our emergency line immediately for urgent medical assistance</p>
+                    </div>
+                </div>
+                <a href="tel:+916200721151" class="btn btn-error">Call Emergency: +91 6200721151</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Quick answers to common questions about our services</p>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>How do I book an appointment?</h3>
+                    <p>You can book an appointment online through our website, call our reception at +91 6200721151, or visit us in person during working hours.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What are your working hours?</h3>
+                    <p>Our emergency services are available 24/7. Outpatient department (OPD) hours are from 8:00 AM to 8:00 PM, Monday through Saturday.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Do you accept insurance?</h3>
+                    <p>Yes, we accept most major insurance providers. Please contact our billing department for specific information about your insurance coverage.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>How do I get my medical records?</h3>
+                    <p>Medical records can be requested through our medical records department. You'll need to fill out a request form and provide valid identification.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Need Immediate Assistance?</h2>
+                <p>Our team is ready to help you with any medical concerns or questions</p>
+                <div class="cta-actions">
+                    <a href="appointment.html" class="btn btn-primary btn-large">Book Appointment</a>
+                    <a href="tel:+916200721151" class="btn btn-outline btn-large">Call Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="image/logo.png" alt="HealthHub Logo">
+                        <span>HealthHub Medical</span>
+                    </div>
+                    <p>Providing exceptional healthcare services with compassion and cutting-edge technology.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="service.html">Services</a></li>
+                        <li><a href="doctor.html">Doctors</a></li>
+                        <li><a href="contactus.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="service.html">Emergency Care</a></li>
+                        <li><a href="service.html">Cardiology</a></li>
+                        <li><a href="service.html">Neurology</a></li>
+                        <li><a href="service.html">Pediatrics</a></li>
+                        <li><a href="service.html">Dental Care</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> HealthHub Medical, Vadodara, 391760</p>
+                        <p><i class="fas fa-phone"></i> +91 6200721151</p>
+                        <p><i class="fas fa-envelope"></i> info@healthhub.com</p>
+                        <p><i class="fas fa-clock"></i> 24/7 Emergency Services</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 HealthHub Medical. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    
+    <script>
+        // Simple form validation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Basic validation
+            const firstName = document.getElementById('firstName').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            if (!firstName || !email || !subject || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            
+            // If validation passes, show success message
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

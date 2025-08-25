@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthHub - Doctor Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .dashboard-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .modal {
+            backdrop-filter: blur(5px);
+        }
+
+        .patient-card {
+            transition: all 0.3s ease;
+        }
+
+        .patient-card:hover {
+            transform: translateX(5px);
+            background-color: #f0fdfa;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        }
+
+        .header-nav a {
+            padding: 0.5rem 1rem;
+            color: #1f2937;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover {
+            color: #0ea5e9;
+        }
+
+        .search-input {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.375rem;
+            padding: 0.5rem 1rem;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.1);
+        }
+
+        .header-button {
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            transition: all 0.2s;
+        }
+
+        .header-button:hover {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-gray-50">
+    <!-- New Header -->
+    <header class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <img src="/api/placeholder/40/40" alt="HealthHub Logo" class="h-10 w-auto">
+                    </div>
+                    <nav class="ml-10 header-nav hidden md:flex space-x-4">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About</a>
+                        <a href="service.html">Service</a>
+                        <!-- <a href="galary.html">Gallery</a> -->
+                        <a href="contactus.html">Contact</a>
+                    </nav>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <form class="hidden md:flex items-center">
+                        <!-- <input type="text" name="q" class="search-input" placeholder="Search...">
+                        <button type="submit" class="ml-2 bg-blue-500 text-white header-button">
+                            Search
+                        </button> -->
+                    </form>
+                    
+                    <a href="doctor.html" class="header-button bg-teal-500 text-white">Doctor Login</a>
+                    <a href="login.html" class="header-button bg-gray-100 text-gray-700">LOGIN</a>
+                    <a href="appointment.html" class="header-button bg-blue-500 text-white">Appointment</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Enhanced Doctor Profile Section -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+            <div class="flex flex-col md:flex-row items-center gap-6">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=150&h=150&fit=crop&crop=face" 
+                         alt="Dr. Sarah Smith" 
+                         class="w-24 h-24 rounded-full border-4 border-teal-100 shadow-md">
+                    <div class="absolute bottom-0 right-0 w-6 h-6 bg-green-500 rounded-full border-2 border-white"></div>
+                </div>
+                <div class="flex-1 text-center md:text-left">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-2">Dr. Sarah Smith</h1>
+                    <p class="text-teal-600 font-semibold mb-1">Senior Neurologist & Head of Department</p>
+                    <p class="text-gray-600 mb-3">MBBS, MD - Neurology, 12+ Years Experience</p>
+                    <div class="flex flex-wrap gap-3 justify-center md:justify-start">
+                        <span class="bg-teal-100 text-teal-800 px-3 py-1 rounded-full text-sm font-medium">⭐ 4.9/5 Rating</span>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">👥 1,234 Patients</span>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">🏆 5 Awards</span>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <button class="bg-white border border-gray-300 p-3 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                        <i class="fas fa-cog text-gray-600 text-xl"></i>
+                    </button>
+                    <button class="bg-teal-500 text-white p-3 rounded-xl shadow-sm hover:bg-teal-600 transition-colors">
+                        <i class="fas fa-edit text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="stats-card rounded-2xl p-6 text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-16 translate-x-16"></div>
+                <div class="relative z-10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="text-sm opacity-90 mb-1">Total Patients</p>
+                            <h3 class="text-3xl font-bold">1,234</h3>
+                        </div>
+                        <div class="bg-white/20 p-3 rounded-xl">
+                            <i class="fas fa-users text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center text-sm opacity-90">
+                        <i class="fas fa-arrow-up mr-1"></i>
+                        <span>+12% this month</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-blue-500">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Today's Appointments</p>
+                        <h3 class="text-3xl font-bold text-gray-800">8</h3>
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded-xl">
+                        <i class="fas fa-calendar text-blue-600 text-2xl"></i>
+                    </div>
+                </div>
+                <div class="flex items-center text-sm text-green-600">
+                    <i class="fas fa-check-circle mr-1"></i>
+                    <span>2 completed</span>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-orange-500">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Pending Reports</p>
+                        <h3 class="text-3xl font-bold text-gray-800">5</h3>
+                    </div>
+                    <div class="bg-orange-100 p-3 rounded-xl">
+                        <i class="fas fa-file-medical text-orange-600 text-2xl"></i>
+                    </div>
+                </div>
+                <div class="flex items-center text-sm text-orange-600">
+                    <i class="fas fa-clock mr-1"></i>
+                    <span>3 urgent</span>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-green-500">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Monthly Revenue</p>
+                        <h3 class="text-3xl font-bold text-gray-800">₹1,23,456</h3>
+                    </div>
+                    <div class="bg-green-100 p-3 rounded-xl">
+                        <i class="fas fa-chart-pie text-green-600 text-2xl"></i>
+                    </div>
+                </div>
+                <div class="flex items-center text-sm text-green-600">
+                    <i class="fas fa-arrow-up mr-1"></i>
+                    <span>+18% from last month</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Patient Management Section -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">Patient Management</h2>
+                    <p class="text-gray-600">Manage your patients and their medical records</p>
+                </div>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="Search patients by name, ID, or condition..." 
+                            class="w-full md:w-80 pl-10 pr-4 py-3 rounded-xl border border-gray-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition-all"
+                            onkeyup="searchPatients()">
+                        <i class="fas fa-search absolute left-3 top-3.5 text-gray-400"></i>
+                    </div>
+                    <button onclick="openAddPatientModal()" 
+                        class="bg-teal-500 text-white px-6 py-3 rounded-xl hover:bg-teal-600 flex items-center gap-2 transition-colors shadow-md">
+                        <i class="fas fa-plus"></i>
+                        New Patient
+                    </button>
+                </div>
+            </div>
+
+            <!-- Patient Filters -->
+            <div class="flex flex-wrap gap-4 mb-6">
+                <select id="statusFilter" onchange="filterPatients()" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-200">
+                    <option value="all">All Patients</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                    <option value="recent">Recent Visits</option>
+                </select>
+                <select id="sortFilter" onchange="sortPatients()" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-200">
+                    <option value="recent">Most Recent</option>
+                    <option value="name">Name A-Z</option>
+                    <option value="age">Age</option>
+                    <option value="lastVisit">Last Visit</option>
+                </select>
+            </div>
+
+            <!-- Patients Grid -->
+            <div id="patientsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Patient Card Template -->
+                <div class="patient-card bg-white p-5 rounded-2xl shadow-md border border-gray-100 hover:shadow-lg hover:border-teal-200 transition-all">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-4">
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=60&h=60&fit=crop&crop=face" 
+                                     alt="Jane Doe" 
+                                     class="w-14 h-14 rounded-full border-2 border-teal-100">
+                                <div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-800 text-lg">Jane Doe</h3>
+                                <p class="text-sm text-gray-600">Patient ID: P-12345</p>
+                            </div>
+                        </div>
+                        <div class="dropdown relative">
+                            <button class="text-gray-400 hover:text-gray-600 p-1">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div>
+                            <p class="text-xs text-gray-500">Age</p>
+                            <p class="text-sm font-medium text-gray-800">65 years</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500">Gender</p>
+                            <p class="text-sm font-medium text-gray-800">Female</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500">Last Visit</p>
+                            <p class="text-sm font-medium text-gray-800">2 days ago</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500">Status</p>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Active</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <p class="text-xs text-gray-500 mb-1">Medical Condition</p>
+                        <p class="text-sm text-gray-800 font-medium">Hypertension, Diabetes Type 2</p>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <div class="flex gap-2">
+                            <button class="text-blue-500 hover:text-blue-700 p-2 rounded-lg hover:bg-blue-50 transition-colors" title="View Profile">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="text-teal-500 hover:text-teal-700 p-2 rounded-lg hover:bg-teal-50 transition-colors" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="text-red-500 hover:text-red-700 p-2 rounded-lg hover:bg-red-50 transition-colors" onclick="removePatient(this)" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <button class="bg-teal-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-teal-600 transition-colors">
+                            <i class="fas fa-calendar-plus mr-1"></i>
+                            Appointment
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-between items-center mt-8 pt-4 border-t border-gray-200">
+                <p class="text-sm text-gray-600">Showing 1-6 of 1,234 patients</p>
+                <div class="flex gap-2">
+                    <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="px-3 py-2 bg-teal-500 text-white rounded-lg">1</button>
+                    <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">2</button>
+                    <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">3</button>
+                    <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Patient Modal -->
+    <div id="addPatientModal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+        <div class="bg-white rounded-xl p-6 w-[500px] shadow-xl">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-gray-800">Add New Patient</h2>
+                <button onclick="closeAddPatientModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input type="text" id="patientName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-1 focus:ring-blue-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Age</label>
+                        <input type="number" id="patientAge" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-1 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+                        <select id="patientGender" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-1 focus:ring-blue-500">
+                            <option value="" disabled selected>Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Medical History</label>
+                    <textarea class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-1 focus:ring-blue-500" rows="3"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-3 mt-6">
+                    <button onclick="closeAddPatientModal()" class="px-4 py-2 text-gray-600 hover:text-gray-800">
+                        Cancel
+                    </button>
+                    <button onclick="addPatient()" class="bg-teal-500 text-white px-6 py-2 rounded-lg hover:bg-teal-600">
+                        Add Patient
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample patient data for demonstration
+        const samplePatients = [
+            {
+                id: 'P-12345',
+                name: 'Jane Doe',
+                age: 65,
+                gender: 'Female',
+                lastVisit: 2,
+                status: 'active',
+                condition: 'Hypertension, Diabetes Type 2',
+                image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=60&h=60&fit=crop&crop=face'
+            },
+            {
+                id: 'P-12346',
+                name: 'John Smith',
+                age: 42,
+                gender: 'Male',
+                lastVisit: 5,
+                status: 'active',
+                condition: 'Asthma, Allergies',
+                image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face'
+            },
+            {
+                id: 'P-12347',
+                name: 'Maria Garcia',
+                age: 28,
+                gender: 'Female',
+                lastVisit: 1,
+                status: 'active',
+                condition: 'Pregnancy - 2nd Trimester',
+                image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&fit=crop&crop=face'
+            }
+        ];
+
+        function openAddPatientModal() {
+            document.getElementById('addPatientModal').style.display = 'flex';
+        }
+
+        function closeAddPatientModal() {
+            document.getElementById('addPatientModal').style.display = 'none';
+        }
+
+        function addPatient() {
+            const name = document.getElementById('patientName').value;
+            const age = document.getElementById('patientAge').value;
+            const gender = document.getElementById('patientGender').value;
+            const medicalHistory = document.getElementById('patientMedicalHistory').value;
+
+            if (!name || !age || !gender) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            const patientId = 'P-' + Math.floor(10000 + Math.random() * 90000);
+            const lastVisit = Math.floor(Math.random() * 7) + 1;
+            const status = 'active';
+            const condition = medicalHistory || 'General Consultation';
+            
+            const patientDiv = document.createElement('div');
+            patientDiv.className = 'patient-card bg-white p-5 rounded-2xl shadow-md border border-gray-100 hover:shadow-lg hover:border-teal-200 transition-all';
+            
+            patientDiv.innerHTML = `
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center gap-4">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=60&h=60&fit=crop&crop=face" 
+                                 alt="${name}" 
+                                 class="w-14 h-14 rounded-full border-2 border-teal-100">
+                            <div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800 text-lg">${name}</h3>
+                            <p class="text-sm text-gray-600">Patient ID: ${patientId}</p>
+                        </div>
+                    </div>
+                    <div class="dropdown relative">
+                        <button class="text-gray-400 hover:text-gray-600 p-1">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div>
+                        <p class="text-xs text-gray-500">Age</p>
+                        <p class="text-sm font-medium text-gray-800">${age} years</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500">Gender</p>
+                        <p class="text-sm font-medium text-gray-800">${gender}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500">Last Visit</p>
+                        <p class="text-sm font-medium text-gray-800">${lastVisit} days ago</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500">Status</p>
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">${status}</span>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <p class="text-xs text-gray-500 mb-1">Medical Condition</p>
+                    <p class="text-sm text-gray-800 font-medium">${condition}</p>
+                </div>
+
+                <div class="flex justify-between items-center">
+                    <div class="flex gap-2">
+                        <button class="text-blue-500 hover:text-blue-700 p-2 rounded-lg hover:bg-blue-50 transition-colors" title="View Profile">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="text-teal-500 hover:text-teal-700 p-2 rounded-lg hover:bg-teal-50 transition-colors" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="text-red-500 hover:text-red-700 p-2 rounded-lg hover:bg-red-50 transition-colors" onclick="removePatient(this)" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <button class="bg-teal-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-teal-600 transition-colors">
+                        <i class="fas fa-calendar-plus mr-1"></i>
+                        Appointment
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('patientsList').prepend(patientDiv);
+            closeAddPatientModal();
+            
+            // Reset form
+            document.getElementById('patientName').value = '';
+            document.getElementById('patientAge').value = '';
+            document.getElementById('patientGender').value = '';
+            document.getElementById('patientMedicalHistory').value = '';
+        }
+
+        function removePatient(button) {
+            if (confirm('Are you sure you want to remove this patient?')) {
+                button.closest('.patient-card').remove();
+            }
+        }
+
+        function searchPatients() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const patients = document.querySelectorAll('.patient-card');
+
+            patients.forEach(patient => {
+                const name = patient.querySelector('h3').innerText.toLowerCase();
+                const patientId = patient.querySelector('.text-sm.text-gray-600').innerText.toLowerCase();
+                const condition = patient.querySelector('.text-sm.text-gray-800.font-medium').innerText.toLowerCase();
+                
+                const isVisible = name.includes(query) || patientId.includes(query) || condition.includes(query);
+                patient.style.display = isVisible ? 'block' : 'none';
+            });
+        }
+
+        function filterPatients() {
+            const status = document.getElementById('statusFilter').value;
+            const patients = document.querySelectorAll('.patient-card');
+
+            patients.forEach(patient => {
+                const patientStatus = patient.querySelector('.text-xs.px-2.py-1.rounded-full').innerText.toLowerCase();
+                const isVisible = status === 'all' || patientStatus === status;
+                patient.style.display = isVisible ? 'block' : 'none';
+            });
+        }
+
+        function sortPatients() {
+            const sortBy = document.getElementById('sortFilter').value;
+            const patientsList = document.getElementById('patientsList');
+            const patients = Array.from(patientsList.querySelectorAll('.patient-card'));
+
+            patients.sort((a, b) => {
+                switch (sortBy) {
+                    case 'name':
+                        return a.querySelector('h3').innerText.localeCompare(b.querySelector('h3').innerText);
+                    case 'age':
+                        return parseInt(a.querySelector('.text-sm.font-medium.text-gray-800').innerText) - 
+                               parseInt(b.querySelector('.text-sm.font-medium.text-gray-800').innerText);
+                    case 'lastVisit':
+                        return parseInt(a.querySelector('.text-sm.font-medium.text-gray-800:nth-child(2)').innerText) - 
+                               parseInt(b.querySelector('.text-sm.font-medium.text-gray-800:nth-child(2)').innerText);
+                    default: // recent
+                        return 0;
+                }
+            });
+
+            // Clear and re-add sorted patients
+            patientsList.innerHTML = '';
+            patients.forEach(patient => patientsList.appendChild(patient));
+        }
+
+        // Add sample patients on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            samplePatients.forEach(patient => {
+                const patientDiv = document.createElement('div');
+                patientDiv.className = 'patient-card bg-white p-5 rounded-2xl shadow-md border border-gray-100 hover:shadow-lg hover:border-teal-200 transition-all';
+                
+                patientDiv.innerHTML = `
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-4">
+                            <div class="relative">
+                                <img src="${patient.image}" 
+                                     alt="${patient.name}" 
+                                     class="w-14 h-14 rounded-full border-2 border-teal-100">
+                                <div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-800 text-lg">${patient.name}</h3>
+                                <p class="text-sm text-gray-600">Patient ID: ${patient.id}</p>
+                            </div>
+                        </div>
+                        <div class="dropdown relative">
+                            <button class="text-gray-400 hover:text-gray-600 p-1">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div>
+                            <p class="text-xs text-gray-500">Age</p>
+                            <p class="text-sm font-medium text-gray-800">${patient.age} years</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500">Gender</p>
+                            <p class="text-sm font-medium text-gray-800">${patient.gender}</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500">Last Visit</p>
+                            <p class="text-sm font-medium text-gray-800">${patient.lastVisit} days ago</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500">Status</p>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">${patient.status}</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <p class="text-xs text-gray-500 mb-1">Medical Condition</p>
+                        <p class="text-sm text-gray-800 font-medium">${patient.condition}</p>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <div class="flex gap-2">
+                            <button class="text-blue-500 hover:text-blue-700 p-2 rounded-lg hover:bg-blue-50 transition-colors" title="View Profile">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="text-teal-500 hover:text-teal-700 p-2 rounded-lg hover:bg-teal-50 transition-colors" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="text-red-500 hover:text-red-700 p-2 rounded-lg hover:bg-red-50 transition-colors" onclick="removePatient(this)" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <button class="bg-teal-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-teal-600 transition-colors">
+                            <i class="fas fa-calendar-plus mr-1"></i>
+                            Appointment
+                        </button>
+                    </div>
+                `;
+
+                patientsList.appendChild(patientDiv);
+            });
+        });
+    </script>
+</body>
+</html>

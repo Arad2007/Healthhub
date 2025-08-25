@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chatbot AI - HealthHub</title>
+    <link rel="stylesheet" href="../style.css" />
+</head>
+
+<body>
+    <header>
+        <div class="logo"><img src="../image/logo.png" alt="HealthHub Logo" /></div>
+        <nav class="navbar">
+            <a href="../index.html">Home</a>
+            <a href="../about.html">About</a>
+            <a href="../service.html">Service</a>
+            <a href="../contactus.html">Contact</a>
+        </nav>
+        <div class="home-btn">
+            <a class="employee" href="../doctor.html">Doctor login</a>
+            <a class="login" href="../login.html">LOGIN</a>
+            <a class="homebtnsec" href="../appointment.html">Appointment</a>
+        </div>
+    </header>
+
+    <main class="chatbot-main">
+        <h1>MEDI CHATBOT AI</h1>
+        <form id="search-form" class="search-bar">
+            <input type="text" id="search-input" placeholder="Ask your health-related questions..." autocomplete="off" />
+            <button type="submit" id="search-button">🔍</button>
+        </form>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2>Chatbot Conversation</h2>
+            </div>
+            <div class="chat-body">
+                <div id="results-container" class="chat-messages">
+                    <!-- Chatbot replies will appear here -->
+                </div>
+            </div>
+            <div class="chat-footer"></div>
+        </div>
+    </main>
+
+    <script src="../chat.js"></script>
+</body>
+
+</html>

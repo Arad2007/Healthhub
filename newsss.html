@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Emergency News</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://source.unsplash.com/1600x900/?hospital,healthcare');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .news-container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: auto;
+        }
+        .news-item {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .news-item h3 {
+            margin: 0;
+            color: #ffcc00;
+        }
+        .news-item p {
+            margin: 5px 0;
+            color: white;
+        }
+        .news-item a {
+            color: #1e90ff;
+            text-decoration: none;
+        }
+        .news-item a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="news-container">
+        <h1>Latest Medical Emergency News</h1>
+        <div id="news">Loading news...</div>
+    </div>
+
+    <script>
+        const apiKey = '1414e6cb1a4dcc8ff82e4ede40a7fe0a'; // Replace with your actual News API key
+        const apiUrl = `https://newsapi.org/v2/top-headlines?category=health&country=us&apiKey=e6e4478d1af44803aca31828b3ba7a9c`;
+
+        async function fetchNews() {
+    try {
+        const response = await fetch(apiUrl);
+        const data = await response.json();
+        console.log(data); // Debugging: Check API response
+
+        if (data.status !== 'ok' || !data.articles.length) {
+            document.getElementById('news').innerHTML = "No news found.";
+            return;
+        }
+
+        // Display news
+        const newsContainer = document.getElementById('news');
+        newsContainer.innerHTML = "";
+        data.articles.slice(0, 5).forEach(article => {
+            newsContainer.innerHTML += `
+                <div class="news-item">
+                    <h3>${article.title}</h3>
+                    <p>${article.description || "No description available."}</p>
+                    <a href="${article.url}" target="_blank">Read more</a>
+                    <hr>
+                </div>
+            `;
+        });
+    } catch (error) {
+        console.error('Error fetching news:', error);
+        document.getElementById('news').innerHTML = "Failed to load news.";
+    }
+}
+        
+
+        fetchNews();
+    </script>
+
+</body>
+</html>
