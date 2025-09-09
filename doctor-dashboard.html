@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - HealthHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .notification-badge {
+            position: relative;
+        }
+        .notification-badge::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 12px;
+            height: 12px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+            display: none;
+        }
+        .notification-badge.active::after {
+            display: block;
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .message-bubble {
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+        .message-bubble.patient {
+            background: #e3f2fd;
+            margin-left: auto;
+            margin-right: 0;
+        }
+        .message-bubble.doctor {
+            background: #f3e5f5;
+            margin-left: 0;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <i class="fas fa-stethoscope text-blue-600 text-2xl mr-3"></i>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">HealthHub</h1>
+                        <p class="text-sm text-gray-500">Doctor Dashboard</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="notificationBtn" class="notification-badge relative p-2 text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-bell text-xl"></i>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <img src="https://via.placeholder.com/40x40?text=Dr" alt="Doctor" class="w-10 h-10 rounded-full">
+                        <div>
+                            <p class="text-sm font-medium text-gray-900" id="doctorName">Dr. John Doe</p>
+                            <p class="text-xs text-gray-500" id="doctorSpecialty">Cardiologist</p>
+                        </div>
+                    </div>
+                    <button onclick="logout()" class="text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Content -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Today's Appointments -->
+                <div class="bg-white rounded-lg shadow-sm border">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                            <i class="fas fa-calendar-check text-blue-600 mr-2"></i>
+                            Today's Appointments
+                        </h2>
+                    </div>
+                    <div id="todayAppointments" class="p-6">
+                        <div class="text-center py-8">
+                            <i class="fas fa-spinner fa-spin text-blue-600 text-2xl mb-4"></i>
+                            <p class="text-gray-500">Loading appointments...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Appointments -->
+                <div class="bg-white rounded-lg shadow-sm border">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                            <i class="fas fa-clock text-green-600 mr-2"></i>
+                            Upcoming Appointments
+                        </h2>
+                    </div>
+                    <div id="upcomingAppointments" class="p-6">
+                        <div class="text-center py-8">
+                            <i class="fas fa-spinner fa-spin text-green-600 text-2xl mb-4"></i>
+                            <p class="text-gray-500">Loading appointments...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Messages -->
+                <div class="bg-white rounded-lg shadow-sm border">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                            <i class="fas fa-comments text-purple-600 mr-2"></i>
+                            Recent Messages
+                        </h2>
+                    </div>
+                    <div id="recentMessages" class="p-6 max-h-96 overflow-y-auto">
+                        <div class="text-center py-8">
+                            <i class="fas fa-spinner fa-spin text-purple-600 text-2xl mb-4"></i>
+                            <p class="text-gray-500">Loading messages...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Quick Stats -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Stats</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Today's Patients</span>
+                            <span class="font-semibold text-blue-600" id="todayCount">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Pending Messages</span>
+                            <span class="font-semibold text-purple-600" id="messageCount">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">This Week</span>
+                            <span class="font-semibold text-green-600" id="weekCount">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+                    <div class="space-y-3">
+                        <button onclick="updateAvailability()" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-200">
+                            <i class="fas fa-calendar-plus mr-2"></i>
+                            Update Availability
+                        </button>
+                        <button onclick="viewAllAppointments()" class="w-full bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition duration-200">
+                            <i class="fas fa-list mr-2"></i>
+                            View All Appointments
+                        </button>
+                        <button onclick="sendBroadcastMessage()" class="w-full bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition duration-200">
+                            <i class="fas fa-bullhorn mr-2"></i>
+                            Send Broadcast
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Emergency Alerts -->
+                <div class="bg-red-50 border border-red-200 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-red-900 mb-4 flex items-center">
+                        <i class="fas fa-exclamation-triangle text-red-600 mr-2"></i>
+                        Emergency Alerts
+                    </h3>
+                    <div id="emergencyAlerts" class="space-y-3">
+                        <p class="text-sm text-red-700">No active emergencies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-md w-full max-h-96 overflow-y-auto">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900">Notifications</h3>
+                </div>
+                <div id="notificationList" class="p-6">
+                    <p class="text-gray-500 text-center">No new notifications</p>
+                </div>
+                <div class="px-6 py-4 border-t border-gray-200">
+                    <button onclick="closeNotificationModal()" class="w-full bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div id="messageModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-2xl w-full max-h-[80vh] overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                    <h3 class="text-lg font-semibold text-gray-900">Chat with Patient</h3>
+                    <button onclick="closeMessageModal()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="messageThread" class="p-6 max-h-96 overflow-y-auto">
+                    <!-- Messages will be loaded here -->
+                </div>
+                <div class="px-6 py-4 border-t border-gray-200">
+                    <div class="flex space-x-2">
+                        <input type="text" id="messageInput" placeholder="Type your message..."
+                               class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button onclick="sendMessage()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Call Modal -->
+    <div id="videoCallModal" class="fixed inset-0 bg-black bg-opacity-75 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                    <h3 class="text-lg font-semibold text-gray-900">Video Consultation</h3>
+                    <button onclick="closeVideoCallModal()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div id="videoCallStatus" class="text-center mb-4 text-lg font-medium">Initializing...</div>
+
+                    <!-- Incoming Call Screen -->
+                    <div id="incomingCallScreen" class="hidden text-center">
+                        <div class="mb-6">
+                            <i class="fas fa-video text-6xl text-blue-600 mb-4"></i>
+                            <h4 class="text-xl font-semibold mb-2">Incoming Video Call</h4>
+                            <p class="text-gray-600">Patient is calling you</p>
+                        </div>
+                        <div class="flex justify-center gap-4">
+                            <button id="acceptCallBtn" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 flex items-center gap-2">
+                                <i class="fas fa-phone"></i> Accept
+                            </button>
+                            <button id="rejectCallBtn" class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 flex items-center gap-2">
+                                <i class="fas fa-phone-slash"></i> Reject
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Active Call Screen -->
+                    <div id="activeCallScreen" class="hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div class="relative bg-gray-900 rounded-lg overflow-hidden" style="min-height: 300px;">
+                                <video id="localVideo" autoplay muted class="w-full h-full object-cover"></video>
+                                <div class="absolute bottom-2 left-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded text-sm">
+                                    You
+                                </div>
+                            </div>
+                            <div class="relative bg-gray-900 rounded-lg overflow-hidden" style="min-height: 300px;">
+                                <video id="remoteVideo" autoplay class="w-full h-full object-cover"></video>
+                                <div class="absolute bottom-2 left-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded text-sm" id="remoteName">
+                                    Patient
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-center gap-4 mb-4">
+                            <button id="muteBtn" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 flex items-center gap-2">
+                                <i class="fas fa-microphone"></i> <span id="muteText">Mute</span>
+                            </button>
+                            <button id="videoBtn" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 flex items-center gap-2">
+                                <i class="fas fa-video"></i> <span id="videoText">Stop Video</span>
+                            </button>
+                            <button id="endCallBtn" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 flex items-center gap-2">
+                                <i class="fas fa-phone-slash"></i> End Call
+                            </button>
+                        </div>
+
+                        <!-- Chat during call -->
+                        <div class="border border-gray-300 rounded-lg p-4">
+                            <div id="callChatMessages" class="max-h-32 overflow-y-auto mb-2 space-y-2"></div>
+                            <div class="flex gap-2">
+                                <input type="text" id="callChatInput" placeholder="Type a message..." class="flex-1 border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <button id="sendCallMessage" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Waiting Screen -->
+                    <div id="waitingScreen" class="text-center py-8">
+                        <i class="fas fa-spinner fa-spin text-blue-600 text-4xl mb-4"></i>
+                        <p class="text-lg text-gray-600">Connecting to patient...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="https://unpkg.com/simple-peer@9.11.1/simple-peer.min.js"></script>
+    <script>
+        // Global variables
+        let currentDoctor = null;
+        let currentPatientId = null;
+        let refreshInterval = null;
+        let videoCallManager = null;
+
+        // Video Call Manager Class
+        class VideoCallManager {
+            constructor() {
+                this.socket = null;
+                this.peer = null;
+                this.localStream = null;
+                this.roomId = null;
+                this.callId = null;
+                this.isInitiator = false;
+                this.isAudioMuted = false;
+                this.isVideoMuted = false;
+                this.currentPatientId = null;
+
+                this.initializeElements();
+                this.setupEventListeners();
+                this.initializeSocket();
+            }
+
+            initializeElements() {
+                this.callStatus = document.getElementById('videoCallStatus');
+                this.incomingCallScreen = document.getElementById('incomingCallScreen');
+                this.activeCallScreen = document.getElementById('activeCallScreen');
+                this.waitingScreen = document.getElementById('waitingScreen');
+                this.localVideo = document.getElementById('localVideo');
+                this.remoteVideo = document.getElementById('remoteVideo');
+                this.callChatMessages = document.getElementById('callChatMessages');
+                this.callChatInput = document.getElementById('callChatInput');
+            }
+
+            setupEventListeners() {
+                document.getElementById('acceptCallBtn').addEventListener('click', () => this.acceptCall());
+                document.getElementById('rejectCallBtn').addEventListener('click', () => this.rejectCall());
+                document.getElementById('endCallBtn').addEventListener('click', () => this.endCall());
+                document.getElementById('muteBtn').addEventListener('click', () => this.toggleMute());
+                document.getElementById('videoBtn').addEventListener('click', () => this.toggleVideo());
+                document.getElementById('sendCallMessage').addEventListener('click', () => this.sendMessage());
+                this.callChatInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.sendMessage();
+                });
+            }
+
+            initializeSocket() {
+                this.socket = io('http://localhost:3001');
+
+                this.socket.on('connect', () => {
+                    console.log('Connected to signaling server');
+                });
+
+                this.socket.on('call-offer', (data) => {
+                    this.handleIncomingCall(data);
+                });
+
+                this.socket.on('call-answer', (data) => {
+                    this.handleCallAnswer(data);
+                });
+
+                this.socket.on('ice-candidate', (candidate) => {
+                    if (this.peer) {
+                        this.peer.signal(candidate);
+                    }
+                });
+
+                this.socket.on('call-ended', () => {
+                    this.handleCallEnded();
+                });
+
+                this.socket.on('chat-message', (data) => {
+                    this.displayMessage(data.message, data.sender);
+                });
+            }
+
+            async initiateCall(patientId, appointmentId) {
+                try {
+                    this.currentPatientId = patientId;
+                    this.updateStatus('Initiating call...');
+                    this.showWaitingScreen();
+
+                    const response = await fetch('/api/video-call/initiate', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            receiverId: patientId,
+                            appointmentId: appointmentId,
+                            callType: 'video'
+                        })
+                    });
+
+                    const data = await response.json();
+                    if (data.success) {
+                        this.roomId = data.roomId;
+                        this.callId = data.callId;
+                        this.isInitiator = true;
+                        this.socket.emit('join-room', this.roomId);
+                        this.initializePeer();
+                    } else {
+                        throw new Error(data.error || 'Failed to initiate call');
+                    }
+                } catch (error) {
+                    console.error('Error initiating call:', error);
+                    this.updateStatus('Failed to initiate call');
+                    setTimeout(() => this.closeModal(), 3000);
+                }
+            }
+
+            async acceptCall() {
+                try {
+                    const response = await fetch(`/api/video-call/accept/${this.callId}`, {
+                        method: 'POST'
+                    });
+
+                    if (response.ok) {
+                        this.hideIncomingCall();
+                        this.showActiveCall();
+                        this.initializePeer();
+                        this.socket.emit('call-accepted', { roomId: this.roomId });
+                    }
+                } catch (error) {
+                    console.error('Error accepting call:', error);
+                }
+            }
+
+            async rejectCall() {
+                await this.endCall();
+            }
+
+            async endCall() {
+                if (this.peer) {
+                    this.peer.destroy();
+                }
+                if (this.localStream) {
+                    this.localStream.getTracks().forEach(track => track.stop());
+                }
+
+                if (this.callId) {
+                    await fetch(`/api/video-call/end/${this.callId}`, {
+                        method: 'POST'
+                    });
+                }
+
+                this.socket.emit('call-ended', { roomId: this.roomId });
+                this.handleCallEnded();
+            }
+
+            handleIncomingCall(data) {
+                this.roomId = data.roomId;
+                this.callId = data.callId;
+                this.socket.emit('join-room', this.roomId);
+                this.showIncomingCall();
+            }
+
+            handleCallAnswer(data) {
+                if (this.peer) {
+                    this.peer.signal(data.signal);
+                }
+            }
+
+            initializePeer() {
+                navigator.mediaDevices.getUserMedia({
+                    video: true,
+                    audio: true
+                }).then(stream => {
+                    this.localStream = stream;
+                    this.localVideo.srcObject = stream;
+
+                    this.peer = new SimplePeer({
+                        initiator: this.isInitiator,
+                        trickle: false,
+                        stream: stream
+                    });
+
+                    this.peer.on('signal', data => {
+                        this.socket.emit('signal', {
+                            roomId: this.roomId,
+                            signal: data
+                        });
+                    });
+
+                    this.peer.on('stream', stream => {
+                        this.remoteVideo.srcObject = stream;
+                        this.updateStatus('Connected');
+                    });
+
+                    this.peer.on('connect', () => {
+                        console.log('Peer connected');
+                        this.showActiveCall();
+                    });
+
+                    this.peer.on('close', () => {
+                        this.handleCallEnded();
+                    });
+
+                    this.peer.on('error', (err) => {
+                        console.error('Peer error:', err);
+                        this.handleCallEnded();
+                    });
+                }).catch(error => {
+                    console.error('Error accessing media devices:', error);
+                    this.updateStatus('Failed to access camera/microphone');
+                    setTimeout(() => this.closeModal(), 3000);
+                });
+            }
+
+            toggleMute() {
+                if (this.localStream) {
+                    const audioTrack = this.localStream.getAudioTracks()[0];
+                    if (audioTrack) {
+                        this.isAudioMuted = !this.isAudioMuted;
+                        audioTrack.enabled = !this.isAudioMuted;
+                        document.getElementById('muteText').textContent = this.isAudioMuted ? 'Unmute' : 'Mute';
+                    }
+                }
+            }
+
+            toggleVideo() {
+                if (this.localStream) {
+                    const videoTrack = this.localStream.getVideoTracks()[0];
+                    if (videoTrack) {
+                        this.isVideoMuted = !this.isVideoMuted;
+                        videoTrack.enabled = !this.isVideoMuted;
+                        document.getElementById('videoText').textContent = this.isVideoMuted ? 'Start Video' : 'Stop Video';
+                    }
+                }
+            }
+
+            sendMessage() {
+                const message = this.callChatInput.value.trim();
+                if (message) {
+                    this.socket.emit('chat-message', {
+                        roomId: this.roomId,
+                        message: message,
+                        sender: 'doctor'
+                    });
+                    this.displayMessage(message, 'sent');
+                    this.callChatInput.value = '';
+                }
+            }
+
+            displayMessage(message, type) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `text-sm ${type === 'sent' ? 'text-right' : 'text-left'}`;
+                messageDiv.innerHTML = `<span class="bg-gray-200 px-2 py-1 rounded">${message}</span>`;
+                this.callChatMessages.appendChild(messageDiv);
+                this.callChatMessages.scrollTop = this.callChatMessages.scrollHeight;
+            }
+
+            updateStatus(status) {
+                this.callStatus.textContent = status;
+            }
+
+            showIncomingCall() {
+                this.incomingCallScreen.classList.remove('hidden');
+                this.activeCallScreen.classList.add('hidden');
+                this.waitingScreen.classList.add('hidden');
+            }
+
+            hideIncomingCall() {
+                this.incomingCallScreen.classList.add('hidden');
+            }
+
+            showActiveCall() {
+                this.activeCallScreen.classList.remove('hidden');
+                this.incomingCallScreen.classList.add('hidden');
+                this.waitingScreen.classList.add('hidden');
+            }
+
+            showWaitingScreen() {
+                this.waitingScreen.classList.remove('hidden');
+                this.incomingCallScreen.classList.add('hidden');
+                this.activeCallScreen.classList.add('hidden');
+            }
+
+            handleCallEnded() {
+                this.updateStatus('Call ended');
+                this.activeCallScreen.classList.add('hidden');
+                this.incomingCallScreen.classList.add('hidden');
+                this.waitingScreen.classList.add('hidden');
+
+                if (this.peer) {
+                    this.peer.destroy();
+                    this.peer = null;
+                }
+
+                if (this.localStream) {
+                    this.localStream.getTracks().forEach(track => track.stop());
+                }
+
+                setTimeout(() => this.closeModal(), 3000);
+            }
+
+            closeModal() {
+                document.getElementById('videoCallModal').classList.add('hidden');
+                if (this.socket) {
+                    this.socket.disconnect();
+                }
+            }
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDoctorProfile();
+            loadDashboardData();
+            setupRealTimeUpdates();
+            videoCallManager = new VideoCallManager();
+        });
+
+        // Load doctor profile
+        async function loadDoctorProfile() {
+            try {
+                // In a real app, this would get the current logged-in doctor
+                const response = await fetch('/api/doctor/profile');
+                const doctor = await response.json();
+
+                document.getElementById('doctorName').textContent = doctor.name;
+                document.getElementById('doctorSpecialty').textContent = doctor.specialization;
+                currentDoctor = doctor;
+            } catch (error) {
+                console.error('Error loading doctor profile:', error);
+                // For demo purposes, use mock data
+                document.getElementById('doctorName').textContent = 'Dr. Sarah Johnson';
+                document.getElementById('doctorSpecialty').textContent = 'Cardiologist';
+            }
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            try {
+                await Promise.all([
+                    loadTodayAppointments(),
+                    loadUpcomingAppointments(),
+                    loadRecentMessages(),
+                    loadQuickStats(),
+                    loadEmergencyAlerts()
+                ]);
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+
+        // Load today's appointments
+        async function loadTodayAppointments() {
+            try {
+                const response = await fetch('/api/doctor/appointments/today');
+                const appointments = await response.json();
+
+                const container = document.getElementById('todayAppointments');
+                if (appointments.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-8">
+                            <i class="fas fa-calendar-times text-gray-400 text-3xl mb-4"></i>
+                            <p class="text-gray-500">No appointments scheduled for today</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = appointments.map(apt => `
+                    <div class="border border-gray-200 rounded-lg p-4 mb-4 hover:shadow-md transition duration-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h4 class="font-semibold text-gray-900">${apt.patientName}</h4>
+                                <p class="text-sm text-gray-600">${apt.reason}</p>
+                            </div>
+                            <span class="px-2 py-1 text-xs rounded-full ${
+                                apt.status === 'scheduled' ? 'bg-blue-100 text-blue-800' :
+                                apt.status === 'completed' ? 'bg-green-100 text-green-800' :
+                                'bg-red-100 text-red-800'
+                            }">${apt.status}</span>
+                        </div>
+                            <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span><i class="fas fa-clock mr-1"></i>${apt.time}</span>
+                            <div>
+                                <button onclick="startConsultation('${apt.id}', '${apt.patientId}')" class="text-blue-600 hover:text-blue-800 mr-3">
+                                    <i class="fas fa-video mr-1"></i>Start
+                                </button>
+                                <button onclick="openMessageModal('${apt.patientId}', '${apt.patientName}')" class="text-purple-600 hover:text-purple-800">
+                                    <i class="fas fa-comment mr-1"></i>Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading today\'s appointments:', error);
+                document.getElementById('todayAppointments').innerHTML = `
+                    <div class="text-center py-8">
+                        <i class="fas fa-exclamation-triangle text-red-500 text-3xl mb-4"></i>
+                        <p class="text-red-500">Error loading appointments</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Load upcoming appointments
+        async function loadUpcomingAppointments() {
+            try {
+                const response = await fetch('/api/doctor/appointments/upcoming');
+                const appointments = await response.json();
+
+                const container = document.getElementById('upcomingAppointments');
+                if (appointments.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-8">
+                            <i class="fas fa-calendar-alt text-gray-400 text-3xl mb-4"></i>
+                            <p class="text-gray-500">No upcoming appointments</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = appointments.map(apt => `
+                    <div class="border border-gray-200 rounded-lg p-4 mb-3 hover:shadow-md transition duration-200">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-medium text-gray-900">${apt.patientName}</h4>
+                                <p class="text-sm text-gray-600">${apt.reason}</p>
+                                <p class="text-xs text-gray-500">${apt.date} at ${apt.time}</p>
+                            </div>
+                            <button onclick="openMessageModal('${apt.patientId}', '${apt.patientName}')" class="text-purple-600 hover:text-purple-800">
+                                <i class="fas fa-comment"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading upcoming appointments:', error);
+            }
+        }
+
+        // Load recent messages
+        async function loadRecentMessages() {
+            try {
+                const response = await fetch('/api/doctor/messages/recent');
+                const messages = await response.json();
+
+                const container = document.getElementById('recentMessages');
+                if (messages.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-8">
+                            <i class="fas fa-comments text-gray-400 text-3xl mb-4"></i>
+                            <p class="text-gray-500">No recent messages</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = messages.map(msg => `
+                    <div class="border border-gray-200 rounded-lg p-4 mb-3 hover:shadow-md transition duration-200 cursor-pointer"
+                         onclick="openMessageModal('${msg.patientId}', '${msg.patientName}')">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h4 class="font-medium text-gray-900">${msg.patientName}</h4>
+                                <p class="text-sm text-gray-600 truncate">${msg.lastMessage}</p>
+                            </div>
+                            <span class="text-xs text-gray-500">${msg.timeAgo}</span>
+                        </div>
+                        ${msg.unreadCount > 0 ? `<span class="inline-block bg-red-500 text-white text-xs px-2 py-1 rounded-full">${msg.unreadCount} new</span>` : ''}
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading recent messages:', error);
+            }
+        }
+
+        // Load quick stats
+        async function loadQuickStats() {
+            try {
+                const response = await fetch('/api/doctor/stats');
+                const stats = await response.json();
+
+                document.getElementById('todayCount').textContent = stats.todayCount || 0;
+                document.getElementById('messageCount').textContent = stats.messageCount || 0;
+                document.getElementById('weekCount').textContent = stats.weekCount || 0;
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // Load emergency alerts
+        async function loadEmergencyAlerts() {
+            try {
+                const response = await fetch('/api/doctor/emergencies');
+                const emergencies = await response.json();
+
+                const container = document.getElementById('emergencyAlerts');
+                if (emergencies.length === 0) {
+                    container.innerHTML = '<p class="text-sm text-red-700">No active emergencies</p>';
+                    return;
+                }
+
+                container.innerHTML = emergencies.map(emergency => `
+                    <div class="bg-red-100 border border-red-300 rounded-lg p-3 pulse">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-red-900">${emergency.patientName}</h4>
+                                <p class="text-sm text-red-800">${emergency.condition}</p>
+                                <p class="text-xs text-red-700">${emergency.time}</p>
+                            </div>
+                            <button onclick="handleEmergency('${emergency.id}')" class="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700">
+                                Respond
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading emergency alerts:', error);
+            }
+        }
+
+        // Setup real-time updates
+        function setupRealTimeUpdates() {
+            // Check for new appointments and messages every 30 seconds
+            refreshInterval = setInterval(() => {
+                loadDashboardData();
+                checkForNewNotifications();
+            }, 30000);
+
+            // Listen for real-time notifications (if using WebSocket)
+            // For now, we'll use polling
+        }
+
+        // Check for new notifications
+        async function checkForNewNotifications() {
+            try {
+                const response = await fetch('/api/doctor/notifications/unread');
+                const notifications = await response.json();
+
+                const notificationBtn = document.getElementById('notificationBtn');
+                if (notifications.length > 0) {
+                    notificationBtn.classList.add('active');
+                } else {
+                    notificationBtn.classList.remove('active');
+                }
+            } catch (error) {
+                console.error('Error checking notifications:', error);
+            }
+        }
+
+        // Modal functions
+        function openNotificationModal() {
+            document.getElementById('notificationModal').classList.remove('hidden');
+            loadNotifications();
+        }
+
+        function closeNotificationModal() {
+            document.getElementById('notificationModal').classList.add('hidden');
+        }
+
+        function openMessageModal(patientId, patientName) {
+            currentPatientId = patientId;
+            document.getElementById('messageModal').classList.remove('hidden');
+            document.querySelector('#messageModal h3').textContent = `Chat with ${patientName}`;
+            loadMessageThread(patientId);
+        }
+
+        function closeMessageModal() {
+            document.getElementById('messageModal').classList.add('hidden');
+            currentPatientId = null;
+        }
+
+        function closeVideoCallModal() {
+            if (videoCallManager) {
+                videoCallManager.closeModal();
+            } else {
+                document.getElementById('videoCallModal').classList.add('hidden');
+            }
+        }
+
+        // Load notifications
+        async function loadNotifications() {
+            try {
+                const response = await fetch('/api/doctor/notifications');
+                const notifications = await response.json();
+
+                const container = document.getElementById('notificationList');
+                if (notifications.length === 0) {
+                    container.innerHTML = '<p class="text-gray-500 text-center">No new notifications</p>';
+                    return;
+                }
+
+                container.innerHTML = notifications.map(notification => `
+                    <div class="border-b border-gray-200 pb-4 mb-4 last:border-b-0 last:pb-0 last:mb-0">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-gray-900">${notification.title}</h4>
+                                <p class="text-sm text-gray-600">${notification.message}</p>
+                                <p class="text-xs text-gray-500">${notification.time}</p>
+                            </div>
+                            ${!notification.read ? '<span class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full">New</span>' : ''}
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading notifications:', error);
+            }
+        }
+
+        // Load message thread
+        async function loadMessageThread(patientId) {
+            try {
+                const response = await fetch(`/api/messages/thread/${patientId}`);
+                const messages = await response.json();
+
+                const container = document.getElementById('messageThread');
+                container.innerHTML = messages.map(msg => `
+                    <div class="message-bubble ${msg.sender === 'doctor' ? 'doctor' : 'patient'} mb-3">
+                        <p class="text-sm">${msg.content}</p>
+                        <p class="text-xs text-gray-500 mt-1">${msg.timestamp}</p>
+                    </div>
+                `).join('');
+
+                // Scroll to bottom
+                container.scrollTop = container.scrollHeight;
+            } catch (error) {
+                console.error('Error loading message thread:', error);
+            }
+        }
+
+        // Send message
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const content = input.value.trim();
+
+            if (!content || !currentPatientId) return;
+
+            try {
+                const response = await fetch('/api/messages/send', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        patientId: currentPatientId,
+                        content: content,
+                        sender: 'doctor'
+                    })
+                });
+
+                if (response.ok) {
+                    input.value = '';
+                    loadMessageThread(currentPatientId);
+                    loadRecentMessages();
+                }
+            } catch (error) {
+                console.error('Error sending message:', error);
+            }
+        }
+
+        // Action functions
+        function startConsultation(appointmentId, patientId) {
+            // Open video consultation modal and initiate call
+            document.getElementById('videoCallModal').classList.remove('hidden');
+            videoCallManager.initiateCall(patientId, appointmentId);
+        }
+
+        function updateAvailability() {
+            // Open availability management modal or page
+            alert('Availability management feature coming soon!');
+        }
+
+        function viewAllAppointments() {
+            // Redirect to full appointments page
+            window.location.href = '/doctor/appointments';
+        }
+
+        function sendBroadcastMessage() {
+            // Open broadcast message modal
+            alert('Broadcast message feature coming soon!');
+        }
+
+        function handleEmergency(emergencyId) {
+            // Handle emergency response
+            alert('Emergency response initiated!');
+        }
+
+        function logout() {
+            // Clear session and redirect to login
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.clear();
+                window.location.href = '/login.html';
+            }
+        }
+
+        // Event listeners
+        document.getElementById('notificationBtn').addEventListener('click', openNotificationModal);
+
+        // Enter key support for message input
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', function() {
+            if (refreshInterval) {
+                clearInterval(refreshInterval);
+            }
+        });
+    </script>
+</body>
+</html>

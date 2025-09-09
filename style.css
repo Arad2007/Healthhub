@@ -1408,6 +1408,193 @@ p {
     border-bottom-right-radius: var(--radius-xl);
 }
 
+/* ===== MEDICAL CHATBOT ENHANCEMENTS ===== */
+.symptom-buttons-container {
+    padding: var(--spacing-md);
+    background: var(--background-alt);
+    border-top: 1px solid var(--border-color);
+}
+
+.symptom-label {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: var(--spacing-sm);
+    font-weight: 500;
+}
+
+.symptom-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.symptom-btn {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.symptom-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+}
+
+/* Doctor Connection Form */
+.doctor-connection-form {
+    margin: var(--spacing-md) 0;
+    background: rgba(46, 200, 166, 0.05);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+}
+
+.doctor-form {
+    padding: var(--spacing-md);
+}
+
+.doctor-form h4 {
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.doctor-form p {
+    color: var(--text-light);
+    margin-bottom: var(--spacing-md);
+    font-size: 1.4rem;
+}
+
+.doctor-form .form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.doctor-form label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 500;
+    color: var(--text-dark);
+    font-size: 1.4rem;
+}
+
+.doctor-form .form-control {
+    width: 100%;
+    padding: var(--spacing-sm);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 1.4rem;
+    transition: border-color 0.3s ease;
+}
+
+.doctor-form .form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.symptoms-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.symptom-tag {
+    background: var(--primary-color);
+    color: white;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-md);
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.form-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+}
+
+.form-actions .btn {
+    flex: 1;
+    font-size: 1.4rem;
+}
+
+.disclaimer {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-sm);
+    background: rgba(245, 101, 101, 0.1);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--error);
+}
+
+.disclaimer small {
+    color: var(--error);
+    font-size: 1.2rem;
+}
+
+/* Doctor Prompt */
+.doctor-prompt {
+    background: rgba(74, 144, 226, 0.1);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    margin: var(--spacing-md) 0;
+}
+
+.doctor-prompt .message-content {
+    background: transparent;
+}
+
+.doctor-prompt p {
+    margin: 0;
+    color: var(--text-dark);
+}
+
+.doctor-prompt .btn {
+    margin-top: var(--spacing-sm);
+    font-size: 1.2rem;
+    padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+/* Loading Indicator */
+.loading-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background: var(--background-alt);
+    border-radius: var(--radius-md);
+    margin: var(--spacing-sm) 0;
+}
+
+.loading-dots {
+    display: flex;
+    gap: 2px;
+}
+
+.loading-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    animation: loadingPulse 1.4s infinite ease-in-out;
+}
+
+.loading-dot:nth-child(1) { animation-delay: -0.32s; }
+.loading-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes loadingPulse {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+.loading-text {
+    font-size: 1.2rem;
+    color: var(--text-light);
+}
+
 /* Responsive Design for Chatbot */
 @media (max-width: 768px) {
     .chatbot-content {
@@ -1442,6 +1629,24 @@ p {
         max-width: 100%;
         max-height: 90vh;
     }
+
+    /* Medical Features Responsive */
+    .symptom-buttons {
+        justify-content: center;
+    }
+    
+    .doctor-form {
+        padding: var(--spacing-sm);
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .symptoms-list {
+        justify-content: center;
+    }
+}
 
     /* Service Page Responsive Styles */
     .services-categories {
@@ -1642,4 +1847,326 @@ p {
 
 .fade-in-up {
     animation: fadeInUp 0.6s ease-out;
+}
+
+/* ===== CONTACT PAGE STYLES ===== */
+.contact-info-section {
+    padding: var(--spacing-2xl) 0;
+    background: var(--background-alt);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-xl);
+}
+
+.contact-card {
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    transition: transform 0.3s ease;
+    border-top: 4px solid var(--primary-color);
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.contact-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--spacing-md);
+    background: rgba(46, 200, 166, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-icon i {
+    font-size: 3.2rem;
+    color: var(--primary-color);
+}
+
+.contact-card h3 {
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-dark);
+}
+
+.contact-card p {
+    margin-bottom: var(--spacing-md);
+    color: var(--text-light);
+}
+
+.contact-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.8rem;
+    transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+    color: var(--primary-dark);
+}
+
+/* Contact Form Section */
+.contact-form-section {
+    padding: var(--spacing-2xl) 0;
+}
+
+.contact-form-section .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-2xl);
+    align-items: start;
+}
+
+.form-container {
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.form-header h2 {
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-dark);
+}
+
+.form-header p {
+    color: var(--text-light);
+    font-size: 1.8rem;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 1.6rem;
+    transition: border-color 0.3s ease;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.btn-error {
+    background: var(--error);
+    color: white;
+    border-color: var(--error);
+}
+
+.btn-error:hover {
+    background: #e53e3e;
+    border-color: #e53e3e;
+}
+
+/* Map Container */
+.map-container {
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-placeholder {
+    text-align: center;
+    color: var(--text-light);
+}
+
+.map-placeholder i {
+    font-size: 6rem;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.map-placeholder h3 {
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-dark);
+}
+
+.map-placeholder p {
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Emergency Banner */
+.emergency-banner {
+    background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+    color: white;
+    padding: var(--spacing-xl) 0;
+}
+
+.emergency-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-xl);
+}
+
+.emergency-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.emergency-info i {
+    font-size: 3.2rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: var(--spacing-sm);
+    border-radius: 50%;
+}
+
+.emergency-info h3 {
+    margin-bottom: var(--spacing-xs);
+    color: white;
+}
+
+.emergency-info p {
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+}
+
+/* FAQ Section */
+.faq-section {
+    padding: var(--spacing-2xl) 0;
+    background: var(--background-alt);
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+}
+
+.faq-item {
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid var(--primary-color);
+}
+
+.faq-item h3 {
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-md);
+}
+
+.faq-item p {
+    color: var(--text-light);
+    margin: 0;
+}
+
+/* Responsive Design for Contact Page */
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .contact-form-section .container {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .emergency-content {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--spacing-md);
+    }
+    
+    .emergency-info {
+        justify-content: center;
+    }
+    
+    .faq-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .contact-card,
+    .form-container,
+    .map-container,
+    .faq-item {
+        padding: var(--spacing-lg);
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .contact-icon i {
+        font-size: 2.4rem;
+    }
+    
+    .contact-link {
+        font-size: 1.6rem;
+    }
+    
+    .map-placeholder i {
+        font-size: 4rem;
+    }
+    
+    .emergency-info {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .emergency-info i {
+        margin-bottom: var(--spacing-sm);
+    }
 }

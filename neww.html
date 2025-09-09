@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HealthHub Medical - Premier healthcare services with cutting-edge technology and compassionate care. Your health is our priority.">
+    <meta name="keywords" content="hospital, healthcare, medical services, doctors, appointment, emergency care">
+    <meta name="author" content="HealthHub Medical">
+    
+    <title>HealthHub Medical - Premier Healthcare Services</title>
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/c1df782baf.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="image/logo.png">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="image/logo.png" alt="HealthHub Medical Logo">
+                    <span>HealthHub</span>
+                </div>
+    
+                <nav class="navbar">
+                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="service.html" class="nav-link">Services</a>
+                    <a href="contactus.html" class="nav-link">Contact</a>
+                </nav>
+    
+                <div class="header-actions">
+                    <!-- Profile Icon -->
+                    <a href="patpro.html" class="profile-icon" title="Profile">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" 
+                             alt="Profile">
+                    </a>
+                </div>
+    
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <style>
+    /* Profile Icon Styling */
+    .profile-icon img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 2px solid #4CAF50; /* green border for health theme */
+        padding: 3px;
+        transition: 0.3s ease;
+    }
+    
+    .profile-icon img:hover {
+        transform: scale(1.1);
+        border-color: #2e7d32; /* darker green on hover */
+        box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+    }
+    </style>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Excellence in Healthcare, Compassion in Service</h1>
+                    <p class="hero-subtitle">Trust HealthHub Medical for comprehensive healthcare solutions with state-of-the-art technology and a team of dedicated medical professionals committed to your wellness journey.</p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">15,000+</span>
+                            <span class="stat-label">Patients Treated</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">200+</span>
+                            <span class="stat-label">Medical Staff</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Emergency Care</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="appointment.html" class="btn btn-primary btn-large">
+                            <i class="fas fa-calendar-check"></i>
+                            Book Appointment
+                        </a>
+                        <a href="emergency.html" class="btn btn-outline btn-large">
+                            <i class="fas fa-ambulance"></i>
+                            Emergency Services
+                        </a>
+                    </div>
+
+                    <div class="emergency-contact">
+                        <div class="emergency-info">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <span>24/7 Emergency Hotline</span>
+                                <strong>+91 6200721151</strong>
+                            </div>
+                        </div>
+                        <div class="emergency-note">
+                            <i class="fas fa-exclamation-circle"></i>
+                            Immediate medical assistance available round the clock
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <img src="image/WhatsApp Image 2024-12-02 at 19.39.54 (3).jpeg" alt="Modern Healthcare Facility at HealthHub Medical">
+                    <div class="hero-badge">
+                        <i class="fas fa-award"></i>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Medical Assistant Section -->
+    <section class="chatbot-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>AI Medical Assistant</h2>
+                <p>Get instant medical guidance and connect with our doctors</p>
+            </div>
+
+            <div class="chatbot-container">
+                <div class="chatbot-content">
+                    <div class="chatbot-info">
+                        <div class="chatbot-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3>24/7 Medical Guidance</h3>
+                            <p>Our AI assistant provides instant responses to your health questions anytime, anywhere.</p>
+                        </div>
+                        
+                        <div class="chatbot-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-stethoscope"></i>
+                            </div>
+                            <h3>Symptom Analysis</h3>
+                            <p>Describe your symptoms and get preliminary medical advice before consulting a doctor.</p>
+                        </div>
+                        
+                        <div class="chatbot-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h3>Doctor Connection</h3>
+                            <p>Seamlessly transfer to our available doctors for professional medical consultation.</p>
+                        </div>
+                    </div>
+
+                    <div class="chatbot-interface">
+                        <div class="chat-header">
+                            <h4>HealthHub AI Assistant</h4>
+                            <span class="status-dot"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message bot-message">
+                                <div class="message-content">
+                                    <p>Hello! I'm your HealthHub AI assistant. How can I help you with your health concerns today?</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-container">
+                            <input type="text" id="chat-input" placeholder="Type your health question here..." maxlength="500">
+                            <button id="send-message" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="chat-actions">
+                            <button id="transfer-to-doctor" class="btn btn-outline">
+                                <i class="fas fa-user-md"></i>
+                                Connect with Doctor
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Chat Button -->
+    <div class="floating-chat-btn" id="floating-chat-btn">
+        <i class="fas fa-comment-medical"></i>
+        <span class="notification-badge">AI</span>
+    </div>
+
+    <!-- Chat Modal -->
+    <div class="chat-modal" id="chat-modal">
+        <div class="chat-modal-content">
+            <div class="chat-modal-header">
+                <h4>HealthHub AI Assistant</h4>
+                <button class="close-chat" id="close-chat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-modal-body" id="chat-modal-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>Hello! I'm here to help with your health questions. What would you like to know?</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-modal-footer">
+                <div class="chat-input-container">
+                    <input type="text" id="modal-chat-input" placeholder="Type your message..." maxlength="500">
+                    <button id="modal-send-message" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="chat-actions">
+                    <button id="modal-transfer-to-doctor" class="btn btn-outline">
+                        <i class="fas fa-user-md"></i>
+                        Connect with Doctor
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose HealthHub?</h2>
+                <p>Comprehensive healthcare solutions for you and your family</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Expert Doctors</h3>
+                    <p>Board-certified specialists with years of experience in their respective fields.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <h3>Advanced Technology</h3>
+                    <p>State-of-the-art medical equipment and cutting-edge treatment technologies.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>24/7 Emergency</h3>
+                    <p>Round-the-clock emergency services with immediate medical attention.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Compassionate Care</h3>
+                    <p>Personalized patient care with empathy and understanding.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Medical Services</h2>
+                <p>Comprehensive healthcare services for all your medical needs</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck-medical"></i>
+                    </div>
+                    <h3>Emergency Care</h3>
+                    <p>Immediate medical attention for critical conditions with expert emergency physicians.</p>
+                    <a href="ambulance.html" class="service-link">Learn More →</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3>General Medicine</h3>
+                    <p>Comprehensive primary care services for overall health and wellness.</p>
+                    <a href="general-medicine.html" class="service-link">Learn More →</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Cardiology</h3>
+                    <p>Advanced cardiac care with modern diagnostic and treatment facilities.</p>
+                    <a href="cardiology.html" class="service-link">Learn More →</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Neurology</h3>
+                    <p>Specialized care for neurological disorders with expert neurologists.</p>
+                    <a href="neurology.html" class="service-link">Learn More →</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3>Pediatrics</h3>
+                    <p>Comprehensive healthcare for children from infancy through adolescence.</p>
+                    <a href="service.html" class="service-link">Learn More →</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-teeth"></i>
+                    </div>
+                    <h3>Dental Care</h3>
+                    <p>Complete dental services including preventive, cosmetic, and surgical care.</p>
+                    <a href="dental_care.html" class="service-link">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="service.html" class="btn btn-outline">View All Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="doctors">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Expert Doctors</h2>
+                <p>Highly qualified medical professionals dedicated to your health</p>
+            </div>
+
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://t4.ftcdn.net/jpg/03/17/85/49/360_F_317854905_2idSdvi2ds3yejmk8mhvxYr1OpdVTrSM.jpg" alt="Dr. Sana Sen">
+                        <div class="doctor-overlay">
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Sana Sen</h3>
+                        <p>Cardiologist</p>
+                        <span>MBBS, MD - Cardiology</span>
+                    </div>
+                </div>
+
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://img.freepik.com/free-photo/confident-attractive-male-doctor-wearing-white-lab-coat-while-standing-with-arms-crossed-against-turquoise-background_662251-1654.jpg" alt="Dr. Anaya Sharma">
+                        <div class="doctor-overlay">
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Anaya Sharma</h3>
+                        <p>Neurologist</p>
+                        <span>MBBS, DM - Neurology</span>
+                    </div>
+                </div>
+
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://plus.unsplash.com/premium_photo-1664475450083-5c9eef17a191?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8ZmVtYWxlJTIwZG9jdG9yfGVufDB8fDB8fHww" alt="Dr. Aditya Kumar">
+                        <div class="doctor-overlay">
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Aditya Kumar</h3>
+                        <p>Pediatrician</p>
+                        <span>MBBS, MD - Pediatrics</span>
+                    </div>
+                </div>
+
+                <div class="doctor-card">
+                    <div class="doctor-image">
+                        <img src="https://plus.unsplash.com/premium_photo-1664475450083-5c9eef17a191?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8ZmVtYWxlJTIwZG9jdG9yfGVufDB8fDB8fHww" alt="Dr. Aishwarya Patel">
+                        <div class="doctor-overlay">
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Aishwarya Patel</h3>
+                        <p>Dental Surgeon</p>
+                        <span>BDS, MDS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="doctor.html" class="btn btn-outline">View All Doctors</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Patient Testimonials</h2>
+                <p>What our patients say about their experience</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"The care I received at HealthHub was exceptional. The doctors were thorough and compassionate, and the staff was incredibly supportive throughout my treatment."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <h4>Rajesh Kumar</h4>
+                        <span>Cardiac Patient</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p>"The entire process, from check-in to discharge, was smooth and efficient. The administrative staff were friendly and organized, making sure everything went as planned."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <h4>Priya Sharma</h4>
+                        <span>Orthopedic Patient</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"From the moment I walked in, the staff was incredibly compassionate and attentive. The doctors took the time to explain my treatment plan thoroughly."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <h4>Vikram Singh</h4>
+                        <span>Neurology Patient</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Take Control of Your Health?</h2>
+                <p>Schedule your appointment today and experience world-class healthcare</p>
+                <div class="cta-actions">
+                    <a href="appointment.html" class="btn btn-primary btn-large">Book Appointment</a>
+                    <a href="contactus.html" class="btn btn-outline btn-large">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="image/logo.png" alt="HealthHub Logo">
+                        <span>HealthHub Medical</span>
+                    </div>
+                    <p>Providing exceptional healthcare services with compassion and cutting-edge technology.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="service.html">Services</a></li>
+                        <li><a href="doctor.html">Doctors</a></li>
+                        <li><a href="contactus.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="service.html">Emergency Care</a></li>
+                        <li><a href="service.html">Cardiology</a></li>
+                        <li><a href="service.html">Neurology</a></li>
+                        <li><a href="service.html">Pediatrics</a></li>
+                        <li><a href="dental_care.html">Dental Care</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> HealthHub Medical, Vadodara, 391760</p>
+                        <p><i class="fas fa-phone"></i> +91 6200721151</p>
+                        <p><i class="fas fa-envelope"></i> info@healthhub.com</p>
+                        <p><i class="fas fa-clock"></i> 24/7 Emergency Services</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 HealthHub Medical. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <script src="chatbot-home.js"></script>
+</body>
+</html>

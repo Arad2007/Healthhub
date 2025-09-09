@@ -1,0 +1,31 @@
+# HealthHub Medical Project Report
+
+## Project Overview
+HealthHub Medical is a comprehensive healthcare management system that provides various services including patient registration, appointment booking, and an AI medical assistant for instant medical guidance.
+
+## Key Features
+- **User Registration**: Allows patients to register and manage their accounts.
+- **Appointment Booking**: Enables patients to book appointments with doctors.
+- **AI Medical Assistant**: Provides instant medical guidance and connects users with doctors.
+
+## Technologies Used
+- **Frontend**: HTML, CSS, JavaScript
+- **Backend**: Node.js, Express, MongoDB, OpenAI API
+- **Libraries**: Mongoose, CORS, dotenv
+
+## Component Descriptions
+1. **Frontend**
+   - **index.html**: Main landing page with navigation links.
+   - **about.html**: Information about the hospital's mission and values.
+   - **service.html**: Lists the medical services offered.
+   - **chatbot**: AI assistant for user interaction.
+
+2. **Backend**
+   - **server.js**: Sets up the Express server and API endpoints.
+   - **User.js**: User model for registration.
+   - **app.js**: Handles user registration and database connection.
+
+## Future Enhancements
+- Integration of more advanced AI features in the chatbot.
+- Expansion of services offered through the platform.
+- Improved user interface for better user experience.

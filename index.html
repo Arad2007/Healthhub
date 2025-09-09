@@ -36,12 +36,13 @@
                     <a href="index.html" class="nav-link active">Home</a>
                     <a href="about.html" class="nav-link">About</a>
                     <a href="service.html" class="nav-link">Services</a>
-                    <a href="doctor.html" class="nav-link">Doctors</a>
+                   
                     <a href="contactus.html" class="nav-link">Contact</a>
                 </nav>
 
                 <div class="header-actions">
-                    <a href="login.html" class="btn btn-outline">Patient Login</a>
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    
                     <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
                 </div>
 
@@ -76,6 +77,7 @@
                     </div>
 
                     <div class="hero-actions">
+                       
                         <a href="appointment.html" class="btn btn-primary btn-large">
                             <i class="fas fa-calendar-check"></i>
                             Book Appointment
@@ -105,7 +107,7 @@
                     <img src="image/WhatsApp Image 2024-12-02 at 19.39.54 (3).jpeg" alt="Modern Healthcare Facility at HealthHub Medical">
                     <div class="hero-badge">
                         <i class="fas fa-award"></i>
-                        <span>NABH Accredited Healthcare Excellence</span>
+                        
                     </div>
                 </div>
             </div>
@@ -167,11 +169,20 @@
                                 <i class="fas fa-paper-plane"></i>
                             </button>
                         </div>
+                        
+                        <!-- Symptom Quick Selection -->
+                        <div class="symptom-buttons-container">
+                            <p class="symptom-label">Common Symptoms:</p>
+                            <div class="symptom-buttons" id="symptom-buttons">
+                                <!-- Buttons will be added dynamically -->
+                            </div>
+                        </div>
+                        
                         <div class="chat-actions">
-                            <button id="transfer-to-doctor" class="btn btn-outline">
+                            <a href="doctor-connect.html" class="btn btn-success btn-large">
                                 <i class="fas fa-user-md"></i>
                                 Connect with Doctor
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -322,7 +333,7 @@
                     </div>
                     <h3>Dental Care</h3>
                     <p>Complete dental services including preventive, cosmetic, and surgical care.</p>
-                    <a href="service.html" class="service-link">Learn More →</a>
+                    <a href="dental_care.html" class="service-link">Learn More →</a>
                 </div>
             </div>
 
@@ -486,6 +497,7 @@
                 <h2>Ready to Take Control of Your Health?</h2>
                 <p>Schedule your appointment today and experience world-class healthcare</p>
                 <div class="cta-actions">
+                    
                     <a href="appointment.html" class="btn btn-primary btn-large">Book Appointment</a>
                     <a href="contactus.html" class="btn btn-outline btn-large">Contact Us</a>
                 </div>
@@ -529,7 +541,7 @@
                         <li><a href="service.html">Cardiology</a></li>
                         <li><a href="service.html">Neurology</a></li>
                         <li><a href="service.html">Pediatrics</a></li>
-                        <li><a href="service.html">Dental Care</a></li>
+                        <li><a href="dental_care.html">Dental Care</a></li>
                     </ul>
                 </div>
 
@@ -558,5 +570,18 @@
     <!-- JavaScript -->
     <script src="script.js"></script>
     <script src="chatbot-home.js"></script>
+    <script src="script.js"></script>
+    <script>
+        window.embeddedChatbotConfig = {
+        chatbotId: "5vaxFSVjdqqZVQz0X4jDZ",
+        domain: "www.chatbase.co"
+        }
+        </script>
+        <script
+        src="https://www.chatbase.co/embed.min.js"
+        chatbotId="5vaxFSVjdqqZVQz0X4jDZ"
+        domain="www.chatbase.co"
+        defer>
+        </script>
 </body>
 </html>

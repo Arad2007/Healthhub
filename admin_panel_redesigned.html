@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - HealthHub</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #2ec8a6;
+      --primary-dark: #1ea389;
+      --secondary-color: #4a90e2;
+      --accent-color: #f8a803;
+      --dark-bg: #1a1f36;
+      --sidebar-bg: #2d3748;
+      --card-bg: #ffffff;
+      --text-dark: #2d3748;
+      --text-light: #718096;
+      --border-color: #e2e8f0;
+      --success: #48bb78;
+      --warning: #ed8936;
+      --error: #f56565;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f7fafc;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Admin Layout */
+    .admin-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .admin-sidebar {
+      width: 280px;
+      background: var(--dark-bg);
+      color: white;
+      position: fixed;
+      height: 100vh;
+      left: 0;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar-header {
+      padding: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sidebar-logo img {
+      width: 40px;
+      height: 40px;
+    }
+
+    .sidebar-logo span {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .sidebar-nav {
+      padding: 24px 0;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 24px;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border-left: 4px solid transparent;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: rgba(46, 200, 166, 0.1);
+      color: white;
+      border-left-color: var(--primary-color);
+    }
+
+    .nav-item i {
+      width: 20px;
+      text-align: center;
+    }
+
+    .nav-item.active i {
+      color: var(--primary-color);
+    }
+
+    /* Main Content */
+    .admin-main {
+      flex: 1;
+      margin-left: 280px;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .admin-header {
+      background: white;
+      padding: 0 32px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-search {
+      flex: 1;
+      max-width: 400px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.3s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .notification-btn {
+      position: relative;
+      background: none;
+      border: none;
+      color: var(--text-light);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .notification-btn:hover {
+      background: var(--background-alt);
+      color: var(--primary-color);
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      background: var(--error);
+      color: white;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 10px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .admin-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+
+    .admin-profile:hover {
+      background: var(--background-alt);
+    }
+
+    .profile-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .profile-role {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    /* Content Area */
+    .admin-content {
+      padding: 32px;
+    }
+
+    .content-header {
+      margin-bottom: 32px;
+    }
+
+    .content-title {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .content-subtitle {
+      color: var(--text-light);
+      font-size: 16px;
+    }
+
+    /* Dashboard Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      border-left: 4px solid var(--primary-color);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(46, 200, 166, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-icon i {
+      font-size: 24px;
+      color: var(--primary-color);
+    }
+
+    .stat-trend {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .trend-up {
+      color: var(--success);
+    }
+
+    .trend-down {
+      color: var(--error);
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    /* Recent Activity */
+    .activity-section {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .view-all {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .activity-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: var(--background-alt);
+      border-radius: 12px;
+    }
+
+    .activity-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(46, 200, 166, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .activity-icon i {
+      color: var(--primary-color);
+      font-size: 18px;
+    }
+
+    .activity-content {
+      flex: 1;
+    }
+
+    .activity-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .activity-time {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    /* Quick Actions */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: white;
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text-dark);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .action-btn:hover {
+      border-color: var(--primary-color);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .action-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(46, 200, 166, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .action-icon i {
+      font-size: 24px;
+      color: var(--primary-color);
+    }
+
+    .action-label {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .admin-sidebar {
+        width: 240px;
+      }
+      
+      .admin-main {
+        margin-left: 240px;
+      }
+      
+      .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .admin-sidebar {
+        transform: translateX(-100%);
+      }
+      
+      .admin-sidebar.open {
+        transform: translateX(0);
+      }
+      
+      .admin-main {
+        margin-left: 0;
+      }
+      
+      .admin-header {
+        padding: 0 16px;
+      }
+      
+      .header-search {
+        display: none;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .admin-content {
+        padding: 16px;
+      }
+      
+      .actions-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .activity-item {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .profile-info {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="image/logo.png" alt="HealthHub Logo">
+          <span>HealthHub</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-user-injured"></i>
+          <span>Manage Patients</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-user-md"></i>
+          <span>Manage Doctors</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-calendar-alt"></i>
+          <span>Appointments</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-chart-bar"></i>
+          <span>Reports</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-cog"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- Header -->
+      <header class="admin-header">
+        <div class="header-search">
+          <input type="text" class="search-input" placeholder="Search patients, doctors, appointments...">
+        </div>
+        
+        <div class="header-actions">
+          <button class="notification-btn">
+            <i class="fas fa-bell"></i>
+            <span class="notification-badge">3</span>
+          </button>
+          
+          <div class="admin-profile">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Admin" class="profile-avatar">
+            <div class="profile-info">
+              <span class="profile-name">Admin User</span>
+              <span class="profile-role">System Administrator</span>
+            </div>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="admin-content">
+        <div class="content-header">
+          <h1 class="content-title">Admin Dashboard</h1>
+          <p class="content-subtitle">Welcome back! Here's what's happening with your hospital today.</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon">
+                <i class="fas fa-user-injured"></i>
+              </div>
+              <div class="stat-trend trend-up">
+                <i class="fas fa-arrow-up"></i>
+                <span>12%</span>
+              </div>
+            </div>
+            <div class="stat-value">1,542</div>
+            <div class="stat-label">Total Patients</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon">
+                <i class="fas fa-user-md"></i>
+              </div>
+              <div class="stat-trend trend-up">
+                <i class="fas fa-arrow-up"></i>
+                <span>8%</span>
+              </div>
+            </div>
+            <div class="stat-value">218</div>
+            <div class="stat-label">Active Doctors</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon">
+                <i class="fas fa-calendar-check"></i>
+              </div>
+              <div class="stat-trend trend-up">
+                <i class="fas fa-arrow-up"></i>
+                <span>15%</span>
+              </div>
+            </div>
+            <div class="stat-value">89</div>
+            <div class="stat-label">Today's Appointments</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon">
+                <i class="fas fa-file-medical"></i>
+              </div>
+              <div class="stat-trend trend-down">
+                <i class="fas fa-arrow-down"></i>
+                <span>3%</span>
+              </div>
+            </div>
+            <div class="stat-value">327</div>
+            <div class="stat-label">Pending Reports</div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="activity-section">
+          <div class="section-header">
+            <h2 class="section-title">Recent Activity</h2>
+            <a href="#" class="view-all">View All</a>
+          </div>
+          
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="fas fa-user-plus"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">New patient registration - John Doe</div>
+                <div class="activity-time">2 minutes ago</div>
+              </div>
+            </div>
+            
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="fas fa-calendar-plus"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Appointment scheduled with Dr. Smith</div>
+                <div class="activity-time">15 minutes ago</div>
+              </div>
+            </div>
+            
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="fas fa-file-medical-alt"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Medical report generated for Patient #1234</div>
+                <div class="activity-time">1 hour ago</div>
+              </div>
+            </div>
+            
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="fas fa-prescription"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Prescription approved by Dr. Johnson</div>
+                <div class="activity-time">2 hours ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="activity-section">
+          <div class="section-header">
+            <h2 class="section-title">Quick Actions</h2>
+          </div>
+          
+          <div class="actions-grid">
+            <a href="#" class="action-btn">
+              <div class="action-icon">
+                <i class="fas fa-user-plus"></i>
+              </div>
+              <span class="action-label">Add Patient</span>
+            </a>
+            
+            <a href="#" class="action-btn">
+              <div class="action-icon">
+                <i class="fas fa-calendar-plus"></i>
+              </div>
+              <span class="action-label">Schedule Appointment</span>
+            </a>
+            
+            <a href="#" class="action-btn">
+              <div class="action-icon">
+                <i class="fas fa-file-medical"></i>
+              </div>
+              <span class="action-label">Generate Report</span>
+            </a>
+            
+            <a href="#" class="action-btn">
+              <div class="action-icon">
+                <i class="fas fa-cog"></i>
+              </div>
+              <span class="action-label">System Settings</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+    <script>
+      // Simple JavaScript for interactive elements
+      document.addEventListener('DOMContentLoaded', function() {
+        // Toggle sidebar on mobile
+        const sidebar = document.querySelector('.admin-sidebar');
+        
+        // Handle notification clicks
+        const notificationBtn = document.querySelector('.notification-btn');
+        if (notificationBtn) {
+          notificationBtn.addEventListener('click', function() {
+            alert('Notifications panel would open here.');
+          });
+        }
+        
+        // Handle profile dropdown
+        const adminProfile = document.querySelector('.admin-profile');
+        if (adminProfile) {
+          adminProfile.addEventListener('click', function() {
+            alert('Profile dropdown would open here.');
+          });
+        }
+
+        // Sidebar navigation
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+          item.addEventListener('click', function() {
+            const title = this.querySelector('span').textContent;
+            alert(`Navigating to ${title}`);
+            // Here you can implement actual navigation logic
+          });
+        });
+
+        // Quick action buttons
+        const actionButtons = document.querySelectorAll('.action-btn');
+        actionButtons.forEach(button => {
+          button.addEventListener('click', function() {
+            const action = this.querySelector('.action-label').textContent;
+            alert(`Quick action: ${action}`);
+            // Here you can implement actual action logic
+          });
+        });
+      });
+    </script>
+</body>
+</html>

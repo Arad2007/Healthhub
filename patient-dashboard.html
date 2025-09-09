@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - HealthHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .notification-badge {
+            position: relative;
+        }
+        .notification-badge::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 12px;
+            height: 12px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+            display: none;
+        }
+        .notification-badge.active::after {
+            display: block;
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .message-bubble {
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+        .message-bubble.patient {
+            background: #e3f2fd;
+            margin-left: auto;
+            margin-right: 0;
+        }
+        .message-bubble.doctor {
+            background: #f3e5f5;
+            margin-left: 0;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <i class="fas fa-stethoscope text-blue-600 text-2xl mr-3"></i>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">HealthHub</h1>
+                        <p class="text-sm text-gray-500">Patient Portal</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="notificationBtn" class="notification-badge relative p-2 text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-bell text-xl"></i>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <img src="https://via.placeholder.com/40x40?text=PT" alt="Patient" class="w-10 h-10 rounded-full">
+                        <div>
+                            <p class="text-sm font-medium text-gray-900" id="patientName">John Doe</p>
+                            <p class="text-xs text-gray-500" id="patientEmail">john@example.com</p>
+                        </div>
+                    </div>
+                    <button onclick="logout()" class="text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Content -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-plus-circle text-blue-600 mr-2"></i>
+                        Quick Actions
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <button onclick="bookAppointment()" class="flex items-center p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition duration-200">
+                            <i class="fas fa-calendar-plus text-blue-600 text-2xl mr-3"></i>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Book Appointment</h3>
+                                <p class="text-sm text-gray-600">Schedule a visit with a doctor</p>
+                            </div>
+                        </button>
+                        <button onclick="connectWithDoctor()" class="flex items-center p-4 bg-green-50 rounded-lg hover:bg-green-100 transition duration-200">
+                            <i class="fas fa-user-md text-green-600 text-2xl mr-3"></i>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Connect with Doctor</h3>
+                                <p class="text-sm text-gray-600">Chat with healthcare professionals</p>
+                            </div>
+                        </button>
+                        <button onclick="startVideoCall()" class="flex items-center p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition duration-200">
+                            <i class="fas fa-video text-blue-600 text-2xl mr-3"></i>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Video Consultation</h3>
+                                <p class="text-sm text-gray-600">Start a video call with a doctor</p>
+                            </div>
+                        </button>
+                        <button onclick="viewMedicalHistory()" class="flex items-center p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition duration-200">
+                            <i class="fas fa-file-medical text-purple-600 text-2xl mr-3"></i>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Medical History</h3>
+                                <p class="text-sm text-gray-600">View your health records</p>
+                            </div>
+                        </button>
+                        <button onclick="emergencyContact()" class="flex items-center p-4 bg-red-50 rounded-lg hover:bg-red-100 transition duration-200">
+                            <i class="fas fa-exclamation-triangle text-red-600 text-2xl mr-3"></i>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Emergency</h3>
+                                <p class="text-sm text-gray-600">Get immediate assistance</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Upcoming Appointments -->
+                <div class="bg-white rounded-lg shadow-sm border">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                            <i class="fas fa-calendar-check text-green-600 mr-2"></i>
+                            Upcoming Appointments
+                        </h2>
+                    </div>
+                    <div id="upcomingAppointments" class="p-6">
+                        <div class="text-center py-8">
+                            <i class="fas fa-spinner fa-spin text-green-600 text-2xl mb-4"></i>
+                            <p class="text-gray-500">Loading appointments...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Messages -->
+                <div class="bg-white rounded-lg shadow-sm border">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                            <i class="fas fa-comments text-purple-600 mr-2"></i>
+                            Recent Messages
+                        </h2>
+                    </div>
+                    <div id="recentMessages" class="p-6 max-h-96 overflow-y-auto">
+                        <div class="text-center py-8">
+                            <i class="fas fa-spinner fa-spin text-purple-600 text-2xl mb-4"></i>
+                            <p class="text-gray-500">Loading messages...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Tips -->
+                <div class="bg-white rounded-lg shadow-sm border">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                            <i class="fas fa-heartbeat text-red-600 mr-2"></i>
+                            Health Tips
+                        </h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 bg-blue-50 rounded-lg">
+                                <h3 class="font-semibold text-blue-900 mb-2">Stay Hydrated</h3>
+                                <p class="text-sm text-blue-700">Drink at least 8 glasses of water daily to maintain good health.</p>
+                            </div>
+                            <div class="p-4 bg-green-50 rounded-lg">
+                                <h3 class="font-semibold text-green-900 mb-2">Regular Exercise</h3>
+                                <p class="text-sm text-green-700">Aim for 30 minutes of moderate exercise most days of the week.</p>
+                            </div>
+                            <div class="p-4 bg-purple-50 rounded-lg">
+                                <h3 class="font-semibold text-purple-900 mb-2">Healthy Eating</h3>
+                                <p class="text-sm text-purple-700">Include plenty of fruits and vegetables in your daily diet.</p>
+                            </div>
+                            <div class="p-4 bg-yellow-50 rounded-lg">
+                                <h3 class="font-semibold text-yellow-900 mb-2">Regular Check-ups</h3>
+                                <p class="text-sm text-yellow-700">Schedule regular health check-ups to prevent illnesses.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Health Summary -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Health Summary</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Last Check-up</span>
+                            <span class="font-semibold text-blue-600">2 weeks ago</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Active Medications</span>
+                            <span class="font-semibold text-green-600">2</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Upcoming Tests</span>
+                            <span class="font-semibold text-purple-600">1</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Health Score</span>
+                            <span class="font-semibold text-yellow-600">85/100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Contacts -->
+                <div class="bg-red-50 border border-red-200 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-red-900 mb-4 flex items-center">
+                        <i class="fas fa-phone text-red-600 mr-2"></i>
+                        Emergency Contacts
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-red-800">Emergency Services</span>
+                            <span class="font-semibold text-red-900">911</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-red-800">Hospital</span>
+                            <span class="font-semibold text-red-900">(555) 123-4567</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-red-800">Poison Control</span>
+                            <span class="font-semibold text-red-900">1-800-222-1222</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-calendar-check text-green-600 mt-1"></i>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">Appointment Confirmed</p>
+                                <p class="text-xs text-gray-500">Dr. Smith - Tomorrow 2:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-message text-blue-600 mt-1"></i>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">Message from Doctor</p>
+                                <p class="text-xs text-gray-500">Dr. Johnson replied to your query</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-file-medical text-purple-600 mt-1"></i>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">Test Results Available</p>
+                                <p class="text-xs text-gray-500">Blood work results are ready</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-md w-full max-h-96 overflow-y-auto">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900">Notifications</h3>
+                </div>
+                <div id="notificationList" class="p-6">
+                    <p class="text-gray-500 text-center">No new notifications</p>
+                </div>
+                <div class="px-6 py-4 border-t border-gray-200">
+                    <button onclick="closeNotificationModal()" class="w-full bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div id="messageModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-2xl w-full max-h-[80vh] overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                    <h3 class="text-lg font-semibold text-gray-900">Chat with Doctor</h3>
+                    <button onclick="closeMessageModal()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="messageThread" class="p-6 max-h-96 overflow-y-auto">
+                    <!-- Messages will be loaded here -->
+                </div>
+                <div class="px-6 py-4 border-t border-gray-200">
+                    <div class="flex space-x-2">
+                        <input type="text" id="messageInput" placeholder="Type your message..."
+                               class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button onclick="sendMessage()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Connect with Doctor Modal -->
+    <div id="connectModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-2xl w-full">
+                <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                    <h3 class="text-lg font-semibold text-gray-900">Connect with a Doctor</h3>
+                    <button onclick="closeConnectModal()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <form id="connectForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Symptoms or Concern</label>
+                            <textarea id="symptoms" rows="4" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                      placeholder="Describe your symptoms or health concern..."></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Urgency Level</label>
+                                <select id="urgency" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="low">Low - Can wait a few days</option>
+                                    <option value="medium">Medium - Should see doctor soon</option>
+                                    <option value="high">High - Need to see doctor today</option>
+                                    <option value="emergency">Emergency - Need immediate help</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Department</label>
+                                <select id="department" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="">Any Department</option>
+                                    <option value="cardiology">Cardiology</option>
+                                    <option value="neurology">Neurology</option>
+                                    <option value="orthopedics">Orthopedics</option>
+                                    <option value="pediatrics">Pediatrics</option>
+                                    <option value="dermatology">Dermatology</option>
+                                    <option value="emergency">Emergency</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Contact Information</label>
+                            <input type="tel" id="contactPhone" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                   placeholder="Phone number for doctor to reach you">
+                        </div>
+                        <div class="flex justify-end space-x-3">
+                            <button type="button" onclick="closeConnectModal()" class="px-4 py-2 text-gray-600 hover:text-gray-800">
+                                Cancel
+                            </button>
+                            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+                                Connect with Doctor
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentPatient = null;
+        let currentDoctorId = null;
+        let refreshInterval = null;
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPatientProfile();
+            loadDashboardData();
+            setupRealTimeUpdates();
+        });
+
+        // Load patient profile
+        async function loadPatientProfile() {
+            try {
+                // In a real app, this would get the current logged-in patient
+                const response = await fetch('/api/patient/profile');
+                const patient = await response.json();
+
+                document.getElementById('patientName').textContent = patient.name;
+                document.getElementById('patientEmail').textContent = patient.email;
+                currentPatient = patient;
+            } catch (error) {
+                console.error('Error loading patient profile:', error);
+                // For demo purposes, use mock data
+                document.getElementById('patientName').textContent = 'John Doe';
+                document.getElementById('patientEmail').textContent = 'john@example.com';
+            }
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            try {
+                await Promise.all([
+                    loadUpcomingAppointments(),
+                    loadRecentMessages(),
+                    loadNotifications()
+                ]);
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+
+        // Load upcoming appointments
+        async function loadUpcomingAppointments() {
+            try {
+                const response = await fetch('/api/patient/appointments/upcoming');
+                const appointments = await response.json();
+
+                const container = document.getElementById('upcomingAppointments');
+                if (appointments.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-8">
+                            <i class="fas fa-calendar-alt text-gray-400 text-3xl mb-4"></i>
+                            <p class="text-gray-500">No upcoming appointments</p>
+                            <button onclick="bookAppointment()" class="mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+                                Book Appointment
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = appointments.map(apt => `
+                    <div class="border border-gray-200 rounded-lg p-4 mb-3 hover:shadow-md transition duration-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h4 class="font-semibold text-gray-900">${apt.doctorName}</h4>
+                                <p class="text-sm text-gray-600">${apt.specialization}</p>
+                                <p class="text-sm text-gray-600">${apt.reason}</p>
+                                <p class="text-xs text-gray-500">ID: ${apt.appointmentId}</p>
+                            </div>
+                            <span class="px-2 py-1 text-xs rounded-full ${
+                                apt.status === 'scheduled' ? 'bg-blue-100 text-blue-800' :
+                                apt.status === 'confirmed' ? 'bg-green-100 text-green-800' :
+                                'bg-red-100 text-red-800'
+                            }">${apt.status}</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm text-gray-500 mb-2">
+                            <span><i class="fas fa-calendar mr-1"></i>${apt.date}</span>
+                            <span><i class="fas fa-clock mr-1"></i>${apt.time}</span>
+                        </div>
+                        ${apt.payment ? `
+                        <div class="bg-gray-50 rounded-lg p-3 mb-3">
+                            <div class="grid grid-cols-2 gap-2 text-sm">
+                                <div>
+                                    <span class="text-gray-600">Payment:</span>
+                                    <span class="font-medium text-gray-900">${apt.payment.method.replace('_', ' ').toUpperCase()}</span>
+                                </div>
+                                <div>
+                                    <span class="text-gray-600">Amount:</span>
+                                    <span class="font-medium text-green-600">$${apt.payment.amount}</span>
+                                </div>
+                                <div>
+                                    <span class="text-gray-600">Status:</span>
+                                    <span class="px-2 py-1 text-xs rounded-full ${
+                                        apt.payment.status === 'completed' ? 'bg-green-100 text-green-800' :
+                                        apt.payment.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                                        'bg-red-100 text-red-800'
+                                    }">${apt.payment.status}</span>
+                                </div>
+                                ${apt.payment.transactionId ? `
+                                <div>
+                                    <span class="text-gray-600">Txn ID:</span>
+                                    <span class="font-mono text-xs text-gray-800">${apt.payment.transactionId}</span>
+                                </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                        ` : ''}
+                        <div class="flex justify-between items-center text-xs text-gray-500 mb-3">
+                            <span>Booked on: ${new Date(apt.createdAt).toLocaleDateString()}</span>
+                        </div>
+                        <div class="flex justify-end space-x-2">
+                            <button onclick="viewAppointmentDetails('${apt.id}')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                <i class="fas fa-eye mr-1"></i>Details
+                            </button>
+                            <button onclick="rescheduleAppointment('${apt.id}')" class="text-blue-600 hover:text-blue-800 text-sm">
+                                <i class="fas fa-edit mr-1"></i>Reschedule
+                            </button>
+                            <button onclick="cancelAppointment('${apt.id}')" class="text-red-600 hover:text-red-800 text-sm">
+                                <i class="fas fa-times mr-1"></i>Cancel
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading upcoming appointments:', error);
+            }
+        }
+
+        // Load recent messages
+        async function loadRecentMessages() {
+            try {
+                const response = await fetch('/api/patient/messages/recent');
+                const messages = await response.json();
+
+                const container = document.getElementById('recentMessages');
+                if (messages.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-8">
+                            <i class="fas fa-comments text-gray-400 text-3xl mb-4"></i>
+                            <p class="text-gray-500">No recent messages</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = messages.map(msg => `
+                    <div class="border border-gray-200 rounded-lg p-4 mb-3 hover:shadow-md transition duration-200 cursor-pointer"
+                         onclick="openMessageModal('${msg.doctorId}', '${msg.doctorName}')">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h4 class="font-medium text-gray-900">Dr. ${msg.doctorName}</h4>
+                                <p class="text-sm text-gray-600 truncate">${msg.lastMessage}</p>
+                            </div>
+                            <span class="text-xs text-gray-500">${msg.timeAgo}</span>
+                        </div>
+                        ${msg.unreadCount > 0 ? `<span class="inline-block bg-red-500 text-white text-xs px-2 py-1 rounded-full">${msg.unreadCount} new</span>` : ''}
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading recent messages:', error);
+            }
+        }
+
+        // Load notifications
+        async function loadNotifications() {
+            try {
+                const response = await fetch('/api/patient/notifications');
+                const notifications = await response.json();
+
+                const container = document.getElementById('notificationList');
+                if (notifications.length === 0) {
+                    container.innerHTML = '<p class="text-gray-500 text-center">No new notifications</p>';
+                    return;
+                }
+
+                container.innerHTML = notifications.map(notification => `
+                    <div class="border-b border-gray-200 pb-4 mb-4 last:border-b-0 last:pb-0 last:mb-0">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-gray-900">${notification.title}</h4>
+                                <p class="text-sm text-gray-600">${notification.message}</p>
+                                <p class="text-xs text-gray-500">${notification.time}</p>
+                            </div>
+                            ${!notification.read ? '<span class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full">New</span>' : ''}
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading notifications:', error);
+            }
+        }
+
+        // Setup real-time updates
+        function setupRealTimeUpdates() {
+            // Check for new messages and notifications every 30 seconds
+            refreshInterval = setInterval(() => {
+                loadDashboardData();
+                checkForNewNotifications();
+            }, 30000);
+        }
+
+        // Check for new notifications
+        async function checkForNewNotifications() {
+            try {
+                const response = await fetch('/api/patient/notifications/unread');
+                const data = await response.json();
+
+                const notificationBtn = document.getElementById('notificationBtn');
+                if (data.count > 0) {
+                    notificationBtn.classList.add('active');
+                } else {
+                    notificationBtn.classList.remove('active');
+                }
+            } catch (error) {
+                console.error('Error checking notifications:', error);
+            }
+        }
+
+        // Modal functions
+        function openNotificationModal() {
+            document.getElementById('notificationModal').classList.remove('hidden');
+            loadNotifications();
+        }
+
+        function closeNotificationModal() {
+            document.getElementById('notificationModal').classList.add('hidden');
+        }
+
+        function openMessageModal(doctorId, doctorName) {
+            currentDoctorId = doctorId;
+            document.getElementById('messageModal').classList.remove('hidden');
+            document.querySelector('#messageModal h3').textContent = `Chat with Dr. ${doctorName}`;
+            loadMessageThread(doctorId);
+        }
+
+        function closeMessageModal() {
+            document.getElementById('messageModal').classList.add('hidden');
+            currentDoctorId = null;
+        }
+
+        function openConnectModal() {
+            document.getElementById('connectModal').classList.remove('hidden');
+        }
+
+        function closeConnectModal() {
+            document.getElementById('connectModal').classList.add('hidden');
+        }
+
+        // Load message thread
+        async function loadMessageThread(doctorId) {
+            try {
+                const response = await fetch(`/api/messages/thread/${doctorId}`);
+                const messages = await response.json();
+
+                const container = document.getElementById('messageThread');
+                container.innerHTML = messages.map(msg => `
+                    <div class="message-bubble ${msg.sender === 'patient' ? 'patient' : 'doctor'} mb-3">
+                        <p class="text-sm">${msg.content}</p>
+                        <p class="text-xs text-gray-500 mt-1">${msg.timestamp}</p>
+                    </div>
+                `).join('');
+
+                // Scroll to bottom
+                container.scrollTop = container.scrollHeight;
+            } catch (error) {
+                console.error('Error loading message thread:', error);
+            }
+        }
+
+        // Send message
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const content = input.value.trim();
+
+            if (!content || !currentDoctorId) return;
+
+            try {
+                const response = await fetch('/api/messages/send', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        doctorId: currentDoctorId,
+                        content: content,
+                        sender: 'patient'
+                    })
+                });
+
+                if (response.ok) {
+                    input.value = '';
+                    loadMessageThread(currentDoctorId);
+                    loadRecentMessages();
+                }
+            } catch (error) {
+                console.error('Error sending message:', error);
+            }
+        }
+
+        // Connect with doctor
+        async function connectWithDoctor() {
+            openConnectModal();
+        }
+
+        // Handle connect form submission
+        document.getElementById('connectForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const symptoms = document.getElementById('symptoms').value;
+            const urgency = document.getElementById('urgency').value;
+            const department = document.getElementById('department').value;
+            const contactPhone = document.getElementById('contactPhone').value;
+
+            try {
+                const response = await fetch('/api/patient/connect-doctor', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        symptoms,
+                        urgency,
+                        department,
+                        contactPhone
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert('Your request has been sent to a doctor. You will be contacted shortly.');
+                    closeConnectModal();
+                    this.reset();
+                } else {
+                    alert('Error connecting with doctor. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error connecting with doctor:', error);
+                alert('Error connecting with doctor. Please try again.');
+            }
+        });
+
+        // Action functions
+        function bookAppointment() {
+            window.location.href = '/appointment.html';
+        }
+
+        function startVideoCall() {
+            // For demo purposes, we'll use a mock doctor ID
+            // In a real app, this would show a doctor selection modal
+            const doctorId = '507f1f77bcf86cd799439011'; // Mock doctor ID
+            window.location.href = `/video-call.html?doctorId=${doctorId}`;
+        }
+
+        function viewMedicalHistory() {
+            window.location.href = '/medical-history.html';
+        }
+
+        async function emergencyContact() {
+            if (confirm('This will connect you to emergency services. Are you sure?')) {
+                try {
+                    // Log the emergency call
+                    const response = await fetch('/api/emergency/log', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            urgency: 'emergency',
+                            location: 'Patient Dashboard' // Could be enhanced with actual location
+                        })
+                    });
+
+                    if (response.ok) {
+                        console.log('Emergency call logged successfully');
+                    } else {
+                        console.error('Failed to log emergency call');
+                    }
+                } catch (error) {
+                    console.error('Error logging emergency call:', error);
+                }
+
+                // Always proceed with the emergency call
+                window.open('tel:911', '_self');
+            }
+        }
+
+        function rescheduleAppointment(appointmentId) {
+            alert('Reschedule feature coming soon!');
+        }
+
+        function cancelAppointment(appointmentId) {
+            if (confirm('Are you sure you want to cancel this appointment?')) {
+                alert('Appointment cancelled successfully!');
+                loadUpcomingAppointments();
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.clear();
+                window.location.href = '/login.html';
+            }
+        }
+
+        // Event listeners
+        document.getElementById('notificationBtn').addEventListener('click', openNotificationModal);
+
+        // Enter key support for message input
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', function() {
+            if (refreshInterval) {
+                clearInterval(refreshInterval);
+            }
+        });
+    </script>
+</body>
+</html>

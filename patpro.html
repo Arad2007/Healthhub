@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Profile - HealthHub</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Profile Page Specific Styles */
+    .profile-page {
+      padding-top: 80px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(46, 200, 166, 0.05) 0%, rgba(74, 144, 226, 0.05) 100%);
+    }
+
+    .profile-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--spacing-xl);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: var(--spacing-xl);
+      margin-top: var(--spacing-xl);
+    }
+
+    /* Profile Sidebar */
+    .profile-sidebar {
+      background: white;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      padding: var(--spacing-xl);
+      text-align: center;
+    }
+
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--primary-color);
+      margin: 0 auto var(--spacing-md);
+    }
+
+    .profile-name {
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .profile-role {
+      color: var(--primary-color);
+      font-weight: 500;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .profile-id {
+      background: var(--background-alt);
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: var(--radius-md);
+      font-size: 1.4rem;
+      color: var(--text-light);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .profile-stats {
+      display: grid;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-sm);
+      background: var(--background-alt);
+      border-radius: var(--radius-md);
+    }
+
+    .stat-label {
+      color: var(--text-light);
+      font-size: 1.4rem;
+    }
+
+    .stat-value {
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+
+    /* Profile Content */
+    .profile-content {
+      display: grid;
+      gap: var(--spacing-xl);
+    }
+
+    .profile-section {
+      background: white;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      padding: var(--spacing-xl);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-xl);
+      padding-bottom: var(--spacing-md);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .edit-btn {
+      padding: var(--spacing-xs) var(--spacing-md);
+      background: var(--background-alt);
+      color: var(--text-light);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .edit-btn:hover {
+      background: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xs);
+    }
+
+    .info-label {
+      font-size: 1.4rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .info-value {
+      font-size: 1.6rem;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+
+    /* Medical History */
+    .medical-history {
+      display: grid;
+      gap: var(--spacing-md);
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-md);
+      background: var(--background-alt);
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--primary-color);
+    }
+
+    .history-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(46, 200, 166, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .history-icon i {
+      color: var(--primary-color);
+      font-size: 1.8rem;
+    }
+
+    .history-content {
+      flex: 1;
+    }
+
+    .history-title {
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .history-date {
+      font-size: 1.4rem;
+      color: var(--text-light);
+    }
+
+    /* Appointments */
+    .appointment-card {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-md);
+      background: var(--background-alt);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .appointment-date {
+      background: var(--primary-color);
+      color: white;
+      padding: var(--spacing-sm);
+      border-radius: var(--radius-md);
+      text-align: center;
+      min-width: 60px;
+    }
+
+    .appointment-day {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .appointment-month {
+      font-size: 1.2rem;
+      text-transform: uppercase;
+    }
+
+    .appointment-details {
+      flex: 1;
+    }
+
+    .appointment-doctor {
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .appointment-time {
+      font-size: 1.4rem;
+      color: var(--text-light);
+    }
+
+    .appointment-status {
+      padding: var(--spacing-xs) var(--spacing-sm);
+      border-radius: var(--radius-sm);
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .status-confirmed {
+      background: rgba(72, 187, 120, 0.1);
+      color: var(--success);
+    }
+
+    .status-pending {
+      background: rgba(237, 137, 54, 0.1);
+      color: var(--warning);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 968px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+      }
+      
+      .profile-sidebar {
+        order: 2;
+      }
+      
+      .profile-content {
+        order: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .profile-container {
+        padding: var(--spacing-md);
+      }
+      
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .profile-avatar {
+        width: 100px;
+        height: 100px;
+      }
+      
+      .profile-name {
+        font-size: 2rem;
+      }
+      
+      .appointment-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .appointment-date {
+        margin-bottom: var(--spacing-sm);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="nav-container">
+      <div class="logo">
+        <img src="image/logo.png" alt="HealthHub Logo">
+        <span>HealthHub</span>
+      </div>
+      <nav class="navbar">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="service.html" class="nav-link">Services</a>
+        <a href="doctor.html" class="nav-link">Doctors</a>
+        <a href="contactus.html" class="nav-link">Contact</a>
+        <a href="patpro.html" class="nav-link active">Profile</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-outline">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Profile Page Content -->
+  <div class="profile-page">
+    <div class="profile-container">
+      <div class="profile-grid">
+        <!-- Profile Sidebar -->
+        <div class="profile-sidebar">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile Picture" class="profile-avatar">
+          <h2 class="profile-name">John Doe</h2>
+          <p class="profile-role">Patient</p>
+          <div class="profile-id">ID: P12345</div>
+          
+          <div class="profile-stats">
+            <div class="stat-item">
+              <span class="stat-label">Appointments</span>
+              <span class="stat-value">3</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Prescriptions</span>
+              <span class="stat-value">5</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Visits</span>
+              <span class="stat-value">12</span>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <a href="edit-profile.html" class="btn btn-primary">
+              <i class="fas fa-edit"></i> Edit Profile
+            </a>
+            <a href="appointment.html" class="btn btn-outline">
+              <i class="fas fa-calendar"></i> Book Appointment
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="profile-content">
+          <!-- Personal Information Section -->
+          <div class="profile-section">
+            <div class="section-header">
+              <h3 class="section-title">Personal Information</h3>
+              <button class="edit-btn">
+                <i class="fas fa-edit"></i> Edit
+              </button>
+            </div>
+            
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="info-label">Full Name</span>
+                <span class="info-value">John Doe</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Email</span>
+                <span class="info-value">johndoe@example.com</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Phone</span>
+                <span class="info-value">+91 9876543210</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Date of Birth</span>
+                <span class="info-value">January 15, 1990</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Gender</span>
+                <span class="info-value">Male</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Blood Group</span>
+                <span class="info-value">O+</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Address</span>
+                <span class="info-value">123 Main Street, New Delhi, India</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Emergency Contact</span>
+                <span class="info-value">+91 9876543211 (Jane Doe)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medical History Section -->
+          <div class="profile-section">
+            <div class="section-header">
+              <h3 class="section-title">Medical History</h3>
+              <button class="edit-btn">
+                <i class="fas fa-plus"></i> Add Record
+              </button>
+            </div>
+            
+            <div class="medical-history">
+              <div class="history-item">
+                <div class="history-icon">
+                  <i class="fas fa-stethoscope"></i>
+                </div>
+                <div class="history-content">
+                  <h4 class="history-title">General Checkup</h4>
+                  <p class="history-date">December 15, 2024 - Dr. Sarah Johnson</p>
+                </div>
+              </div>
+              
+              <div class="history-item">
+                <div class="history-icon">
+                  <i class="fas fa-pills"></i>
+                </div>
+                <div class="history-content">
+                  <h4 class="history-title">Prescription Renewal</h4>
+                  <p class="history-date">November 30, 2024 - Dr. Michael Chen</p>
+                </div>
+              </div>
+              
+              <div class="history-item">
+                <div class="history-icon">
+                  <i class="fas fa-heart"></i>
+                </div>
+                <div class="history-content">
+                  <h4 class="history-title">Cardiology Consultation</h4>
+                  <p class="history-date">October 20, 2024 - Dr. Emily Rodriguez</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming Appointments -->
+          <div class="profile-section">
+            <div class="section-header">
+              <h3 class="section-title">Upcoming Appointments</h3>
+              <button class="edit-btn">
+                <i class="fas fa-calendar-plus"></i> Schedule
+              </button>
+            </div>
+            
+            <div class="appointment-card">
+              <div class="appointment-date">
+                <div class="appointment-day">20</div>
+                <div class="appointment-month">DEC</div>
+              </div>
+              <div class="appointment-details">
+                <h4 class="appointment-doctor">Dr. Sarah Johnson - General Medicine</h4>
+                <p class="appointment-time">10:00 AM - 10:30 AM</p>
+              </div>
+              <span class="appointment-status status-confirmed">Confirmed</span>
+            </div>
+            
+            <div class="appointment-card">
+              <div class="appointment-date">
+                <div class="appointment-day">28</div>
+                <div class="appointment-month">DEC</div>
+              </div>
+              <div class="appointment-details">
+                <h4 class="appointment-doctor">Dr. Michael Chen - Cardiology</h4>
+                <p class="appointment-time">2:00 PM - 2:45 PM</p>
+              </div>
+              <span class="appointment-status status-pending">Pending</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple JavaScript for interactive elements
+    document.addEventListener('DOMContentLoaded', function() {
+      // Add click handlers for edit buttons
+      const editButtons = document.querySelectorAll('.edit-btn');
+      editButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const section = this.closest('.profile-section');
+          const title = section.querySelector('.section-title').textContent;
+          alert(`Edit ${title} functionality would be implemented here.`);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

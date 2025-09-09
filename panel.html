@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | HealthHub</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #f4f6f9;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #0d6efd;
+      color: #fff;
+      height: 100vh;
+      padding: 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .sidebar ul {
+      list-style: none;
+    }
+    .sidebar ul li {
+      margin: 20px 0;
+    }
+    .sidebar ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      display: block;
+      padding: 10px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+      background: #084298;
+    }
+
+    /* Main */
+    .main {
+      margin-left: 250px;
+      padding: 30px;
+      width: 100%;
+    }
+    .topbar {
+      background: #fff;
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+    }
+    .topbar h1 {
+      font-size: 20px;
+    }
+    .topbar button {
+      padding: 8px 16px;
+      border: none;
+      background: #0d6efd;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .card h3 {
+      font-size: 18px;
+      color: #444;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0d6efd;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    table thead {
+      background: #0d6efd;
+      color: #fff;
+    }
+    table th, table td {
+      padding: 14px;
+      text-align: left;
+      font-size: 14px;
+      border-bottom: 1px solid #eee;
+    }
+    table tr:hover {
+      background: #f1f7ff;
+    }
+
+    /* Buttons inside table */
+    .action-btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .approve {
+      background: #198754;
+      color: #fff;
+    }
+    .cancel {
+      background: #dc3545;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <ul>
+      <li><a href="#" class="active">Dashboard</a></li>
+      <li><a href="#">Appointments</a></li>
+      <li><a href="#">Patients</a></li>
+      <li><a href="#">Doctors</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Reports</a></li>
+      <li><a href="#">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="topbar">
+      <h1>Dashboard Overview</h1>
+      <button>+ Add Doctor</button>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+      <div class="card">
+        <h3>Total Patients</h3>
+        <p>15,000+</p>
+      </div>
+      <div class="card">
+        <h3>Appointments</h3>
+        <p>320</p>
+      </div>
+      <div class="card">
+        <h3>Doctors</h3>
+        <p>50</p>
+      </div>
+      <div class="card">
+        <h3>Revenue</h3>
+        <p>₹12.5L</p>
+      </div>
+    </div>
+
+    <!-- Appointments Table -->
+    <h2>Recent Appointments</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Patient Name</th>
+          <th>Doctor</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Neha Sharma</td>
+          <td>Dr. Singh</td>
+          <td>28 Aug 2025</td>
+          <td>Pending</td>
+          <td>
+            <button class="action-btn approve">Approve</button>
+            <button class="action-btn cancel">Cancel</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Rahul Verma</td>
+          <td>Dr. Mehta</td>
+          <td>29 Aug 2025</td>
+          <td>Confirmed</td>
+          <td>
+            <button class="action-btn cancel">Cancel</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Aditi Gupta</td>
+          <td>Dr. Patel</td>
+          <td>30 Aug 2025</td>
+          <td>Pending</td>
+          <td>
+            <button class="action-btn approve">Approve</button>
+            <button class="action-btn cancel">Cancel</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // Check if user is authenticated and is admin
+    const token = localStorage.getItem('authToken');
+    const userRole = localStorage.getItem('userRole');
+    
+    if (!token || userRole !== 'admin') {
+      window.location.href = 'login.html';
+    }
+
+    // Function to load dashboard statistics
+    async function loadDashboardStats() {
+      try {
+        const response = await fetch('/api/admin/dashboard/stats', {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        
+        if (response.ok) {
+          const data = await response.json();
+          updateStatsCards(data.stats);
+        } else {
+          console.error('Failed to load dashboard stats');
+        }
+      } catch (error) {
+        console.error('Error loading dashboard stats:', error);
+      }
+    }
+
+    // Function to update statistics cards
+    function updateStatsCards(stats) {
+      document.querySelector('.card:nth-child(1) p').textContent = stats.totalPatients.toLocaleString();
+      document.querySelector('.card:nth-child(2) p').textContent = stats.totalAppointments.toLocaleString();
+      document.querySelector('.card:nth-child(3) p').textContent = stats.totalDoctors.toLocaleString();
+      document.querySelector('.card:nth-child(4) p').textContent = `₹${(stats.totalRevenue / 100000).toFixed(1)}L`;
+    }
+
+    // Function to load recent appointments
+    async function loadRecentAppointments() {
+      try {
+        const response = await fetch('/api/admin/appointments/recent', {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        
+        if (response.ok) {
+          const data = await response.json();
+          populateAppointmentsTable(data.appointments);
+        } else {
+          console.error('Failed to load appointments');
+        }
+      } catch (error) {
+        console.error('Error loading appointments:', error);
+      }
+    }
+
+    // Function to populate appointments table
+    function populateAppointmentsTable(appointments) {
+      const tbody = document.querySelector('table tbody');
+      tbody.innerHTML = '';
+      
+      appointments.forEach(appointment => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${appointment.patientName}</td>
+          <td>${appointment.doctor}</td>
+          <td>${appointment.date}</td>
+          <td>${appointment.status}</td>
+          <td>
+            ${appointment.status === 'Pending' ? 
+              `<button class="action-btn approve" data-id="${appointment.id}">Approve</button>
+               <button class="action-btn cancel" data-id="${appointment.id}">Cancel</button>` :
+              `<button class="action-btn cancel" data-id="${appointment.id}">Cancel</button>`
+            }
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Logout functionality
+    document.querySelector('.sidebar ul li:last-child a').addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.removeItem('authToken');
+      localStorage.removeItem('userRole');
+      localStorage.removeItem('userEmail');
+      window.location.href = 'login.html';
+    });
+
+    // Add Doctor button functionality
+    document.querySelector('.topbar button').addEventListener('click', () => {
+      alert('Add Doctor functionality will be implemented here');
+    });
+
+    // Load data on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDashboardStats();
+      loadRecentAppointments();
+      
+      // Update user info in header if needed
+      const userEmail = localStorage.getItem('userEmail');
+      if (userEmail) {
+        document.querySelector('.topbar h1').textContent += ` - Welcome Admin`;
+      }
+    });
+  </script>
+</body>
+</html>

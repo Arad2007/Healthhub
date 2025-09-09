@@ -1,33 +1,17 @@
-# Hospital Management System - Page Upgrade Plan
+# TODO: Add Payment Option in Appointment Page
 
-## Tasks to Complete:
+## Frontend (appointment.html)
+- [ ] Add a new step (step 4) in the appointment form for payment details.
+- [ ] Add UI elements for payment option selection (e.g., credit card, PayPal, etc.) and payment input fields.
+- [ ] Update form navigation to include the new payment step.
+- [ ] Update form submission to include payment info in the appointment data.
 
-### 1. Login Page Upgrade
-- [ ] Redesign login.html with hospital branding
-- [ ] Update login.css to match professional design system
-- [ ] Add role-based login options
-- [ ] Include emergency contact information
-- [ ] Implement proper form validation
+## Backend
+- [ ] Extend Appointment model (models/Appointment.js) to include payment-related fields (payment status, method, transaction id).
+- [ ] Add API endpoint in patientController.js to handle appointment creation with payment info.
+- [ ] Add route in app.js for the new appointment creation API.
 
-### 2. Appointment Page Upgrade  
-- [ ] Redesign appointment.html with hospital theme
-- [ ] Add comprehensive patient information fields
-- [ ] Implement doctor availability system
-- [ ] Add insurance and medical history sections
-- [ ] Create appointment confirmation flow
-
-### 3. Technical Improvements
-- [ ] Ensure responsive design
-- [ ] Maintain design system consistency
-- [ ] Add proper error handling
-- [ ] Test accessibility compliance
-
-## Current Progress:
-- Analysis complete
-- Plan approved by user
-- Starting implementation
-- Login page redesign completed
-- Appointment page redesign completed
-- Login CSS integration completed
-- Testing and final review completed
-- All upgrades successfully implemented
+## Integration & Testing
+- [ ] Connect frontend form submission to backend API.
+- [ ] Test end-to-end appointment booking with payment.
+- [ ] Simulate payment success for demonstration.

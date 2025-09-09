@@ -2,12 +2,15 @@
 
 class HealthHubChatbot {
     constructor() {
-        this.API_ENDPOINT = "http://localhost:5000/chat";
+        this.API_ENDPOINT = "http://localhost:5001/chat";
+        this.DOCTOR_ENDPOINT = "http://localhost:5001/connect-doctor";
         this.isModalOpen = false;
         this.conversationHistory = [];
+        this.currentSymptoms = [];
         
         this.initializeChatbot();
     }
+    
 
     initializeChatbot() {
         // Initialize event listeners
@@ -16,7 +19,10 @@ class HealthHubChatbot {
         // Load conversation history if available
         this.loadConversationHistory();
         
-        console.log('HealthHub Chatbot initialized successfully!');
+        // Initialize symptom tracker
+        this.initializeSymptomTracker();
+        
+        console.log('HealthHub AI Doctor initialized successfully!');
     }
 
     setupEventListeners() {
@@ -57,11 +63,11 @@ class HealthHubChatbot {
         const modalTransferBtn = document.getElementById('modal-transfer-to-doctor');
         
         if (transferBtn) {
-            transferBtn.addEventListener('click', () => this.transferToDoctor('main'));
+            transferBtn.addEventListener('click', () => this.showDoctorConnectionForm('main'));
         }
         
         if (modalTransferBtn) {
-            modalTransferBtn.addEventListener('click', () => this.transferToDoctor('modal'));
+            modalTransferBtn.addEventListener('click', () => this.showDoctorConnectionForm('modal'));
         }
 
         // Close modal when clicking outside
@@ -69,6 +75,38 @@ class HealthHubChatbot {
         if (chatModal) {
             chatModal.addEventListener('click', (e) => {
                 if (e.target === chatModal) this.closeChatModal();
+            });
+        }
+
+        // Symptom selection buttons
+        this.setupSymptomButtons();
+    }
+
+    initializeSymptomTracker() {
+        // Load saved symptoms from localStorage
+        try {
+            const savedSymptoms = localStorage.getItem('healthhub_symptoms');
+            if (savedSymptoms) {
+                this.currentSymptoms = JSON.parse(savedSymptoms);
+            }
+        } catch (error) {
+            console.error("Error loading symptoms:", error);
+            this.currentSymptoms = [];
+        }
+    }
+
+    setupSymptomButtons() {
+        // Common symptoms quick selection
+        const commonSymptoms = ['Headache', 'Fever', 'Cough', 'Nausea', 'Fatigue', 'Pain'];
+        
+        const symptomContainer = document.getElementById('symptom-buttons');
+        if (symptomContainer) {
+            commonSymptoms.forEach(symptom => {
+                const button = document.createElement('button');
+                button.className = 'symptom-btn';
+                button.textContent = symptom;
+                button.addEventListener('click', () => this.addSymptom(symptom));
+                symptomContainer.appendChild(button);
             });
         }
     }
@@ -90,6 +128,9 @@ class HealthHubChatbot {
 
         // Add user message to chat
         this.addMessage(message, 'user', context);
+
+        // Track symptoms in the message
+        this.trackSymptoms(message);
 
         // Show loading indicator
         this.showLoadingIndicator(context);
@@ -118,7 +159,12 @@ class HealthHubChatbot {
                 this.addMessage(data.reply, 'bot', context);
                 
                 // Save to conversation history
-                this.saveToHistory(message, data.reply);
+                this.saveToHistory(message, data.reply, data.isMedical);
+
+                // Show doctor connection options for medical queries
+                if (data.isMedical) {
+                    this.showDoctorConnectionPrompt(context);
+                }
             } else {
                 this.addMessage("I'm sorry, I didn't get a response. Please try again.", 'bot', context);
             }
@@ -128,6 +174,67 @@ class HealthHubChatbot {
             this.removeLoadingIndicator(context);
             this.addMessage("Sorry, I'm having trouble connecting. Please check your internet connection and try again.", 'bot', context);
         }
+    }
+
+    trackSymptoms(message) {
+        const symptomKeywords = ['pain', 'fever', 'headache', 'cough', 'nausea', 'vomit', 'diarrhea', 
+                               'rash', 'allergy', 'infection', 'injury', 'bleeding', 'breathing', 
+                               'chest pain', 'dizziness', 'fatigue', 'weakness', 'swelling'];
+        
+        symptomKeywords.forEach(symptom => {
+            if (message.toLowerCase().includes(symptom) && !this.currentSymptoms.includes(symptom)) {
+                this.currentSymptoms.push(symptom);
+            }
+        });
+
+        // Save symptoms to localStorage
+        localStorage.setItem('healthhub_symptoms', JSON.stringify(this.currentSymptoms));
+    }
+
+    addSymptom(symptom) {
+        if (!this.currentSymptoms.includes(symptom)) {
+            this.currentSymptoms.push(symptom);
+            localStorage.setItem('healthhub_symptoms', JSON.stringify(this.currentSymptoms));
+            
+            // Add symptom to chat
+            const context = this.isModalOpen ? 'modal' : 'main';
+            const message = `I'm experiencing: ${symptom}`;
+            this.addMessage(message, 'user', context);
+            
+            // Auto-send the symptom message
+            const inputField = context === 'main' ? 
+                document.getElementById('chat-input') : 
+                document.getElementById('modal-chat-input');
+            inputField.value = message;
+            this.sendMessage(context);
+        }
+    }
+
+    showDoctorConnectionPrompt(context = 'main') {
+        const messagesContainer = context === 'main' ? 
+            document.getElementById('chat-messages') : 
+            document.getElementById('chat-modal-messages');
+
+        const promptDiv = document.createElement('div');
+        promptDiv.className = 'doctor-prompt';
+        
+        const promptContent = document.createElement('div');
+        promptContent.className = 'message-content';
+        
+        const promptText = document.createElement('p');
+        promptText.innerHTML = `
+            <strong>Need to speak with a doctor?</strong><br>
+            <button class="btn btn-primary btn-sm" onclick="window.HealthHubChatbot.showDoctorConnectionForm('${context}')">
+                Connect with Doctor
+            </button>
+        `;
+        
+        promptContent.appendChild(promptText);
+        promptDiv.appendChild(promptContent);
+        messagesContainer.appendChild(promptDiv);
+
+        // Scroll to bottom
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
     }
 
     addMessage(content, sender, context = 'main') {
@@ -182,26 +289,136 @@ class HealthHubChatbot {
         }
     }
 
-    transferToDoctor(context = 'main') {
-        const transferMessage = "I'd like to speak with a real doctor. Please connect me with an available medical professional.";
-        
-        if (context === 'main') {
-            const inputField = document.getElementById('chat-input');
-            inputField.value = transferMessage;
-            this.sendMessage('main');
-        } else {
-            const inputField = document.getElementById('modal-chat-input');
-            inputField.value = transferMessage;
-            this.sendMessage('modal');
-        }
+    showDoctorConnectionForm(context = 'main') {
+        const messagesContainer = context === 'main' ? 
+            document.getElementById('chat-messages') : 
+            document.getElementById('chat-modal-messages');
 
-        // Show notification
-        this.showNotification("Connecting you with an available doctor...", "info");
+        // Create doctor connection form
+        const formDiv = document.createElement('div');
+        formDiv.className = 'doctor-connection-form';
         
-        // Simulate doctor connection (in real implementation, this would connect to your doctor system)
-        setTimeout(() => {
-            this.addMessage("I've notified our medical team. A doctor will be with you shortly. In the meantime, could you please describe your symptoms in more detail?", 'bot', context);
-        }, 2000);
+        const formContent = document.createElement('div');
+        formContent.className = 'message-content';
+        
+        const formHTML = `
+            <div class="doctor-form">
+                <h4>Connect with a Doctor</h4>
+                <p>Please provide some details to help us connect you with the right specialist:</p>
+                
+                <div class="form-group">
+                    <label>Main Symptoms:</label>
+                    <div class="symptoms-list">
+                        ${this.currentSymptoms.map(symptom => 
+                            `<span class="symptom-tag">${symptom}</span>`
+                        ).join('')}
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="urgency-${context}">Urgency Level:</label>
+                    <select id="urgency-${context}" class="form-control">
+                        <option value="normal">Normal (Schedule appointment)</option>
+                        <option value="urgent">Urgent (Today)</option>
+                        <option value="emergency">Emergency (Immediate attention needed)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-${context}">Contact Info (Optional):</label>
+                    <input type="text" id="contact-${context}" class="form-control" placeholder="Phone number or email">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary" onclick="window.HealthHubChatbot.submitDoctorRequest('${context}')">
+                        Request Doctor Connection
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="window.HealthHubChatbot.cancelDoctorForm('${context}')">
+                        Cancel
+                    </button>
+                </div>
+                
+                <div class="disclaimer">
+                    <small>⚠️ For emergencies, please call emergency services immediately.</small>
+                </div>
+            </div>
+        `;
+        
+        formContent.innerHTML = formHTML;
+        formDiv.appendChild(formContent);
+        messagesContainer.appendChild(formDiv);
+
+        // Scroll to bottom
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    cancelDoctorForm(context = 'main') {
+        const messagesContainer = context === 'main' ? 
+            document.getElementById('chat-messages') : 
+            document.getElementById('chat-modal-messages');
+        
+        const form = messagesContainer.querySelector('.doctor-connection-form');
+        if (form) {
+            form.remove();
+        }
+    }
+
+    async submitDoctorRequest(context = 'main') {
+        const urgencySelect = document.getElementById(`urgency-${context}`);
+        const contactInput = document.getElementById(`contact-${context}`);
+        
+        if (!urgencySelect) return;
+
+        const symptoms = this.currentSymptoms.join(', ');
+        const urgency = urgencySelect.value;
+        const contactInfo = contactInput ? contactInput.value : '';
+
+        try {
+            // Show loading
+            this.showNotification("Connecting you with a doctor...", "info");
+
+            const response = await fetch(this.DOCTOR_ENDPOINT, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    symptoms,
+                    urgency,
+                    contactInfo
+                }),
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            // Remove the form
+            this.cancelDoctorForm(context);
+
+            // Add success message
+            this.addMessage(`Doctor connection requested successfully! ${data.message}`, 'bot', context);
+            
+            // Show additional instructions
+            if (data.instructions) {
+                this.addMessage(data.instructions, 'bot', context);
+            }
+
+            // Show reference ID
+            if (data.referenceId) {
+                this.addMessage(`Reference ID: ${data.referenceId}`, 'bot', context);
+            }
+
+            // Clear symptoms after successful connection
+            this.currentSymptoms = [];
+            localStorage.removeItem('healthhub_symptoms');
+
+        } catch (error) {
+            console.error("Error connecting with doctor:", error);
+            this.showNotification("Failed to connect with doctor. Please try again.", "error");
+        }
     }
 
     toggleChatModal() {
@@ -237,11 +454,12 @@ class HealthHubChatbot {
         }
     }
 
-    saveToHistory(userMessage, botReply) {
+    saveToHistory(userMessage, botReply, isMedical = false) {
         this.conversationHistory.push({
             user: userMessage,
             bot: botReply,
-            timestamp: new Date().toISOString()
+            timestamp: new Date().toISOString(),
+            isMedical: isMedical
         });
 
         // Save to localStorage (optional)

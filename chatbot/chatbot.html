@@ -6,6 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Chatbot AI - HealthHub</title>
     <link rel="stylesheet" href="../style.css" />
+    
+    <!-- Chatbase Chatbot Integration -->
+    <script>
+        window.embeddedChatbotConfig = {
+        chatbotId: "5vaxFSVjdqqZVQz0X4jDZ",
+        domain: "www.chatbase.co"
+        }
+    </script>
+    <script
+        src="https://www.chatbase.co/embed.min.js"
+        chatbotId="5vaxFSVjdqqZVQz0X4jDZ"
+        domain="www.chatbase.co"
+        defer>
+    </script>
 </head>
 
 <body>
@@ -26,25 +40,12 @@
 
     <main class="chatbot-main">
         <h1>MEDI CHATBOT AI</h1>
-        <form id="search-form" class="search-bar">
-            <input type="text" id="search-input" placeholder="Ask your health-related questions..." autocomplete="off" />
-            <button type="submit" id="search-button">🔍</button>
-        </form>
-
-        <div class="chat-container">
-            <div class="chat-header">
-                <h2>Chatbot Conversation</h2>
-            </div>
-            <div class="chat-body">
-                <div id="results-container" class="chat-messages">
-                    <!-- Chatbot replies will appear here -->
-                </div>
-            </div>
-            <div class="chat-footer"></div>
-        </div>
+        <p>Powered by Chatbase - Your AI health assistant is ready to help!</p>
+        
+        <!-- Chatbase will automatically inject the chat widget here -->
+        <div id="chatbase-chat-widget"></div>
     </main>
 
-    <script src="../chat.js"></script>
 </body>
 
 </html>

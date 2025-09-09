@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1756319048041",
+    "name": "Test User",
+    "email": "test@example.com",
+    "password": "$2b$10$c1aTtuc4dBzUXSmFWbTZtuakeglNhn0gOzBe0FbufR4aNHebc2Hou",
+    "role": "patient",
+    "createdAt": "2025-08-27T18:24:08.041Z"
+  },
+  {
+    "id": "1756321498220",
+    "name": "Admin User",
+    "email": "admin@example.com",
+    "password": "$2b$10$s/3e48gfTJa/RdkBvgr46e8CGpDgNW9dFtKl6pm2jj.3IhILtRHUC",
+    "role": "patient",
+    "createdAt": "2025-08-27T19:04:58.220Z"
+  }
+]

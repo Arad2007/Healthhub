@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,13 +9,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
+
 <body>
     <!-- Header Section -->
     <header class="header">
         <div class="container nav-container">
             <div class="logo">
-                <img src="image/logo.png" alt="Hospital Logo">
-                <span>MediCare Hospital</span>
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+                    <img src="image/logo.png" alt="Hospital Logo">
+                    <span>HealthHub Medical</span>
+                </a>
             </div>
         </div>
     </header>
@@ -31,47 +35,207 @@
                 <!-- Role Selection -->
                 <div class="role-selection mb-lg">
                     <div class="role-tabs">
-                        <button class="role-tab active" data-role="patient">Patient</button>
-                        <button class="role-tab" data-role="doctor">Doctor</button>
-                        <button class="role-tab" data-role="admin">Admin</button>
+                        <button class="role-tab active" data-role="patient">
+                            <i class="fas fa-user"></i>
+                            <span>Patient</span>
+                        </button>
+                        <button class="role-tab" data-role="doctor">
+                            <i class="fas fa-user-md"></i>
+                            <span>Doctor</span>
+                        </button>
+                        <button class="role-tab" data-role="admin">
+                            <i class="fas fa-user-shield"></i>
+                            <span>Admin</span>
+                        </button>
                     </div>
                 </div>
 
-                <!-- Login Form -->
-                <form class="login-form" id="loginForm">
-                    <div class="input-group mb-md">
-                        <label for="email">Email Address</label>
-                        <div class="input-with-icon">
-                            <i class="fas fa-envelope"></i>
-                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                <!-- Patient Login Form -->
+                <div class="login-form-container active" id="patientForm">
+                    <form class="login-form" id="patientLoginForm">
+                        <div class="input-group mb-md">
+                            <label for="patientEmail">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="patientEmail" name="email" placeholder="Enter your email address" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group mb-md">
+                            <label for="patientPassword">Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="patientPassword" name="password" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" title="Toggle password visibility">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-options mb-lg">
+                            <label class="checkbox">
+                                <input type="checkbox" name="remember">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Sign In as Patient
+                        </button>
+                    </form>
+
+                    <div class="form-features">
+                        <div class="feature-item">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Book Appointments</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-file-medical"></i>
+                            <span>View Medical Records</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-pills"></i>
+                            <span>Manage Prescriptions</span>
                         </div>
                     </div>
+                </div>
 
-                    <div class="input-group mb-md">
-                        <label for="password">Password</label>
-                        <div class="input-with-icon">
-                            <i class="fas fa-lock"></i>
-                            <input type="password" id="password" name="password" placeholder="Enter your password" required>
-                            <button type="button" class="password-toggle" id="passwordToggle">
-                                <i class="fas fa-eye"></i>
-                            </button>
+                <!-- Doctor Login Form -->
+                <div class="login-form-container" id="doctorForm">
+                    <form class="login-form" id="doctorLoginForm">
+                        <div class="input-group mb-md">
+                            <label for="doctorEmail">Doctor ID / Email</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user-md"></i>
+                                <input type="email" id="doctorEmail" name="email" placeholder="Enter your doctor ID or email" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group mb-md">
+                            <label for="doctorPassword">Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="doctorPassword" name="password" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" title="Toggle password visibility">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="input-group mb-md">
+                            <label for="department">Department</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-hospital"></i>
+                                <select id="department" name="department" required>
+                                    <option value="">Select Department</option>
+                                    <option value="cardiology">Cardiology</option>
+                                    <option value="neurology">Neurology</option>
+                                    <option value="orthopedics">Orthopedics</option>
+                                    <option value="pediatrics">Pediatrics</option>
+                                    <option value="emergency">Emergency Medicine</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-options mb-lg">
+                            <label class="checkbox">
+                                <input type="checkbox" name="remember">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
+                            <i class="fas fa-stethoscope"></i>
+                            Sign In as Doctor
+                        </button>
+                    </form>
+
+                    <div class="form-features">
+                        <div class="feature-item">
+                            <i class="fas fa-users"></i>
+                            <span>Manage Patients</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>View Schedule</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Medical Reports</span>
                         </div>
                     </div>
+                </div>
 
-                    <div class="form-options mb-lg">
-                        <label class="checkbox">
-                            <input type="checkbox" name="remember">
-                            <span class="checkmark"></span>
-                            Remember me
-                        </label>
-                        <a href="#" class="forgot-password">Forgot Password?</a>
+                <!-- Admin Login Form -->
+                <div class="login-form-container" id="adminForm">
+                    <form class="login-form" id="adminLoginForm">
+                        <div class="input-group mb-md">
+                            <label for="adminUsername">Admin Username</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user-shield"></i>
+                                <input type="text" id="adminUsername" name="username" placeholder="Enter admin username" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group mb-md">
+                            <label for="adminPassword">Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="adminPassword" name="password" placeholder="Enter admin password" required>
+                                <button type="button" class="password-toggle" title="Toggle password visibility">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="input-group mb-md">
+                            <label for="adminRole">Admin Role</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-cog"></i>
+                                <select id="adminRole" name="role" required>
+                                    <option value="">Select Role</option>
+                                    <option value="super_admin">Super Admin</option>
+                                    <option value="hospital_admin">Hospital Admin</option>
+                                    <option value="department_admin">Department Admin</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-options mb-lg">
+                            <label class="checkbox">
+                                <input type="checkbox" name="remember">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
+                            <i class="fas fa-shield-alt"></i>
+                            Sign In as Admin
+                        </button>
+                    </form>
+
+                    <div class="form-features">
+                        <div class="feature-item">
+                            <i class="fas fa-hospital-user"></i>
+                            <span>Manage Staff</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>System Analytics</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-cogs"></i>
+                            <span>System Settings</span>
+                        </div>
                     </div>
-
-                    <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
-                        <i class="fas fa-sign-in-alt"></i>
-                        Sign In
-                    </button>
-                </form>
+                </div>
 
                 <!-- Social Login -->
                 <div class="social-login text-center mb-lg">
@@ -99,12 +263,11 @@
                         <i class="fas fa-phone-alt"></i>
                         <div>
                             <span>Emergency Contact</span>
-                            <strong>+1 (555) 123-HELP</strong>
+                            <strong>+91 6200721151</strong>
                         </div>
                     </div>
                     <div class="emergency-note">
-                        <i class="fas fa-exclamation-circle"></i>
-                        For medical emergencies, please call 911 immediately
+                        <i class="fas fa-exclamation-circle"></i> For medical emergencies, please call immediately
                     </div>
                 </div>
             </div>
@@ -115,7 +278,7 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2024 MediCare Hospital. All rights reserved.</p>
+                <p>&copy; 2024 HealthHub Medical. All rights reserved.</p>
                 <div class="footer-links">
                     <a href="#">Privacy Policy</a>
                     <a href="#">Terms of Service</a>
@@ -126,70 +289,148 @@
     </footer>
 
     <script>
-        // Role selection functionality
+        // Enhanced role selection functionality with animations
         const roleTabs = document.querySelectorAll('.role-tab');
+        const formContainers = document.querySelectorAll('.login-form-container');
+
         roleTabs.forEach(tab => {
             tab.addEventListener('click', () => {
+                const selectedRole = tab.dataset.role;
+
+                // Remove active class from all tabs and forms
                 roleTabs.forEach(t => t.classList.remove('active'));
+                formContainers.forEach(container => {
+                    container.classList.remove('active');
+                    container.style.display = 'none';
+                });
+
+                // Add active class to selected tab
                 tab.classList.add('active');
+
+                // Show and animate the selected form
+                const targetForm = document.getElementById(selectedRole + 'Form');
+                if (targetForm) {
+                    targetForm.style.display = 'block';
+                    setTimeout(() => {
+                        targetForm.classList.add('active');
+                    }, 10);
+                }
             });
         });
 
-        // Password toggle functionality
-        const passwordToggle = document.getElementById('passwordToggle');
-        const passwordInput = document.getElementById('password');
-        
-        passwordToggle.addEventListener('click', () => {
-            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-            passwordInput.setAttribute('type', type);
-            passwordToggle.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+        // Password toggle functionality for all forms
+        document.querySelectorAll('.password-toggle').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const input = toggle.previousElementSibling;
+                const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                input.setAttribute('type', type);
+                toggle.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
         });
 
-        // Form validation
-        document.getElementById('loginForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            
-            if (!email || !password) {
-                alert('Please fill in all required fields');
-                return;
-            }
-            
-            // Simulate login process
-            const button = e.target.querySelector('button[type="submit"]');
-            const originalText = button.innerHTML;
-            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
-            button.disabled = true;
-            
-            setTimeout(() => {
-                // Redirect based on role
-                const activeRole = document.querySelector('.role-tab.active').dataset.role;
-                window.location.href = activeRole === 'patient' ? 'index.html' : `${activeRole}-dashboard.html`;
-            }, 1500);
+        // Form validation and submission
+        document.querySelectorAll('.login-form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(form);
+                const button = form.querySelector('button[type="submit"]');
+                const originalText = button.innerHTML;
+
+                // Show loading state
+                button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+                button.disabled = true;
+
+                // Simulate login process
+                setTimeout(() => {
+                    const activeRole = document.querySelector('.role-tab.active').dataset.role;
+                    let redirectUrl = 'index.html';
+
+                    switch (activeRole) {
+                        case 'patient':
+                            redirectUrl = 'neww.html';
+                            break;
+                        case 'doctor':
+                            redirectUrl = 'doctor.html';
+                            break;
+                        case 'admin':
+                            redirectUrl = 'head.html';
+                            break;
+                    }
+
+                    // Show success message before redirect
+                    showNotification('Login successful! Redirecting...', 'success');
+
+                    setTimeout(() => {
+                        window.location.href = redirectUrl;
+                    }, 1000);
+                }, 1500);
+            });
         });
+
+        // Notification function
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#4CAF50' : '#f44336'};
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 2000;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                font-weight: 500;
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
     </script>
 
     <style>
-        /* Login Specific Styles */
+        /* Enhanced Login Styles with Animations */
+        
         .login-container {
             background: white;
             padding: var(--spacing-2xl);
             border-radius: var(--radius-xl);
             box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
         }
-
+        
         .role-selection {
             background: var(--background-alt);
             padding: var(--spacing-sm);
             border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-lg);
         }
-
+        
         .role-tabs {
             display: flex;
             gap: var(--spacing-xs);
         }
-
+        
         .role-tab {
             flex: 1;
             padding: var(--spacing-sm) var(--spacing-md);
@@ -199,30 +440,113 @@
             cursor: pointer;
             font-weight: 500;
             transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-xs);
         }
-
+        
+        .role-tab i {
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .role-tab span {
+            font-size: 1.4rem;
+        }
+        
+        .role-tab:hover {
+            background: rgba(46, 200, 166, 0.1);
+            transform: translateY(-2px);
+        }
+        
         .role-tab.active {
             background: var(--primary-color);
             color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(46, 200, 166, 0.3);
         }
-
+        
+        .role-tab.active i {
+            transform: scale(1.1);
+        }
+        
+        .login-form-container {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+        
+        .login-form-container.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .form-features {
+            margin-top: var(--spacing-lg);
+            padding: var(--spacing-md);
+            background: var(--background-alt);
+            border-radius: var(--radius-lg);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-sm);
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm);
+            background: white;
+            border-radius: var(--radius-md);
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .feature-item i {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+        }
+        
         .input-with-icon {
             position: relative;
         }
-
+        
         .input-with-icon i {
             position: absolute;
             left: var(--spacing-md);
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-light);
+            transition: color 0.3s ease;
         }
-
-        .input-with-icon input {
+        
+        .input-with-icon input:focus+i,
+        .input-with-icon select:focus+i {
+            color: var(--primary-color);
+        }
+        
+        .input-with-icon input,
+        .input-with-icon select {
             padding-left: var(--spacing-2xl);
             padding-right: var(--spacing-2xl);
+            transition: all 0.3s ease;
         }
-
+        
+        .input-with-icon input:focus,
+        .input-with-icon select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(46, 200, 166, 0.1);
+        }
+        
         .password-toggle {
             position: absolute;
             right: var(--spacing-md);
@@ -232,21 +556,26 @@
             border: none;
             color: var(--text-light);
             cursor: pointer;
+            transition: color 0.3s ease;
         }
-
+        
+        .password-toggle:hover {
+            color: var(--primary-color);
+        }
+        
         .form-options {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-
+        
         .checkbox {
             display: flex;
             align-items: center;
             gap: var(--spacing-sm);
             cursor: pointer;
         }
-
+        
         .checkmark {
             width: 18px;
             height: 18px;
@@ -254,14 +583,16 @@
             border-radius: var(--radius-sm);
             display: inline-block;
             position: relative;
+            transition: all 0.3s ease;
         }
-
-        input[type="checkbox"]:checked + .checkmark {
+        
+        input[type="checkbox"]:checked+.checkmark {
             background: var(--primary-color);
             border-color: var(--primary-color);
+            transform: scale(1.1);
         }
-
-        input[type="checkbox"]:checked + .checkmark::after {
+        
+        input[type="checkbox"]:checked+.checkmark::after {
             content: '✓';
             position: absolute;
             color: white;
@@ -270,24 +601,26 @@
             left: 50%;
             transform: translate(-50%, -50%);
         }
-
+        
         .forgot-password {
             color: var(--primary-color);
             text-decoration: none;
             font-size: 1.4rem;
+            transition: all 0.3s ease;
         }
-
+        
         .forgot-password:hover {
             text-decoration: underline;
+            color: var(--primary-dark);
         }
-
+        
         .divider {
             position: relative;
             text-align: center;
             color: var(--text-light);
             margin: var(--spacing-lg) 0;
         }
-
+        
         .divider::before {
             content: '';
             position: absolute;
@@ -297,7 +630,7 @@
             height: 1px;
             background: var(--border-color);
         }
-
+        
         .divider::after {
             content: '';
             position: absolute;
@@ -307,13 +640,13 @@
             height: 1px;
             background: var(--border-color);
         }
-
+        
         .social-buttons {
             display: flex;
             gap: var(--spacing-md);
             justify-content: center;
         }
-
+        
         .social-btn {
             flex: 1;
             padding: var(--spacing-sm);
@@ -329,59 +662,91 @@
             justify-content: center;
             gap: var(--spacing-sm);
         }
-
+        
         .social-btn:hover {
             border-color: var(--primary-color);
             transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
         }
-
+        
         .social-btn.google:hover {
             border-color: #DB4437;
             color: #DB4437;
         }
-
+        
         .social-btn.microsoft:hover {
             border-color: #0078D4;
             color: #0078D4;
         }
-
+        
         .link {
             color: var(--primary-color);
             text-decoration: none;
             font-weight: 500;
+            transition: color 0.3s ease;
         }
-
+        
         .link:hover {
             text-decoration: underline;
+            color: var(--primary-dark);
         }
-
+        
         .emergency-contact {
             background: rgba(245, 101, 101, 0.1);
             padding: var(--spacing-md);
             border-radius: var(--radius-lg);
             border-left: 4px solid var(--error);
+            transition: all 0.3s ease;
         }
-
+        
+        .emergency-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        /* Animation keyframes */
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        /* Responsive design */
+        
         @media (max-width: 768px) {
             .login-container {
                 padding: var(--spacing-lg);
                 margin: var(--spacing-md);
             }
-
             .form-options {
                 flex-direction: column;
                 align-items: flex-start;
                 gap: var(--spacing-sm);
             }
-
             .social-buttons {
                 flex-direction: column;
             }
-
             .role-tabs {
                 flex-direction: column;
+            }
+            .form-features {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </body>
+
 </html>
